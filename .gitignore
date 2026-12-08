@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+simulations/triangle/trajectory_*.dat
+simulations/triangle/last_conf.dat
+simulations/triangle/stage*.dat
+simulations/triangle/prefold.conf
+simulations/triangle/start*.conf
+simulations/triangle/energy_*.dat
+simulations/triangle/*.log
+simulations/triangle/run_pf*.log
+simulations/triangle/*.log

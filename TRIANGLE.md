@@ -26,3 +26,35 @@ Rossi-Gendron et al., “Isothermal self-assembly of multicomponent and evolutiv
 - `Data Set/Figure 1C/[NaCl] 150 mM/Na150mM_30C/Height0.jpeg`
 
 The full archive remains on Zenodo (MD5 `a5bcf063d22f14ecbf147887b789cab5`).
+
+## Verification results and pipeline (working notes)
+
+The verification this file prescribes has been run; artifacts are in `designs/`,
+`orders/` and `simulations/triangle/`, produced by `build_triangle.py` and
+`analyze_folding.py` (Python deps: `scadnano`, `primer3-py`, `numpy`,
+`matplotlib`).
+
+- **Scaffold identity/register — resolved.** The paper used NEB M13mp18
+  (7,249 nt). `scadnano.m13()` was confirmed to match NEB's corrected M13mp18
+  record exactly (7,249/7,249 bases, circular, at rotation 5587; route base 0 =
+  NEB record position 5588, 1-based). The old GenBank entry X02513 differs from
+  the corrected NEB record and was not used. All 207 staples are derived under
+  this register, so the exported set is self-consistent with physical NEB
+  M13mp18.
+- **The published staple mixes are not this table.** The 2023 SI states the
+  sharp triangle used Rothemund's 2006 staple mixes. Those sequences show
+  near-zero overlap with this route's recomputed staples under every circular
+  register tested, so the JSON's route differs from Rothemund's original cut of
+  the design (different register and/or nick pattern). Consequence: order the
+  recomputed table as a set; do not mix with SI/2006 lists.
+- **Hinge bases.** 18 staple bases at the three vertex jumps have no scaffold
+  partner on the canvas (single-stranded hinges); routing alone does not fix
+  their sequence. They are assigned `T` (inert) and flagged in the order table.
+- **Simulated folding.** oxDNA (sulcgroup build, CUDA) folds the exported route:
+  minimisation → `max_backbone_force` relaxation contracting the vertex jumps →
+  production MD (sequence-dependent DNA2, salted) at 303 K; designed-base-pair
+  occupancy and the projected outline are reported in
+  `simulations/triangle/FOLDING.md`.
+
+See `orders/2D_Sharp_Triangle_ORDER.md` for the draft order manifest and its
+review checklist.
