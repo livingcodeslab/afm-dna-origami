@@ -1,2 +1,21 @@
-# afm-dna-origami
-DNA origami design references and imaging controls for the Living Codes Lab AFM.
+# DNA origami for AFM imaging
+
+**Objective:** Find DNA objects with outlines or height contrast clear enough to recognize on the lab’s N5 with its nominal 20 nm tip radius. Establish the controls on mica first, then repeat on graphene. Treat measured lateral widths as tip-broadened, not as molecular dimensions.
+
+## First samples: no new design required
+
+| Sample | Why start here | Source |
+| --- | --- | --- |
+| Rothemund triangle | About 120 nm per side, with an open center. Use the outline on mica rather than fine internal features. | [Kit or prefolded](https://www.tilibit.com/products/rothemund-triangle-updated) · [AFM study](https://pubs.rsc.org/en/content/articlehtml/2024/ma/d4ma00828f) |
+| Origami rod | 464 × 8 × 7 nm. Look for length and height contrast, not true width; a taller object is useful on graphene. | [Kit or prefolded](https://www.tilibit.com/products/rod-staple-mixture-copy) |
+| Solid cuboid (optional) | 61 × 27 × 14 nm. Useful for height contrast; not a hollow-box test. | [Catalog](https://www.tilibit.com/products/cuboid-new) |
+| Purified pUC19 | 2,686 bp, predominantly supercoiled. Familiar plasmid control, not a round fiducial. | [Fisher FERSD0061](https://www.fishersci.com/shop/products/fermentas-puc19-dna/FERSD0061) |
+
+Catalog listings are not stock or quote confirmations. Include bare mica and bare graphene controls. Record tip, substrate, height, and whether the expected outline is identifiable before moving to less familiar designs.
+
+## Reusable files and custom shapes
+
+- [Zenodo 7998757](https://zenodo.org/records/7998757): editable caDNAno designs and AFM data for a 2D triangle, tall rectangle, 3D triangle and Toblerone. Start by opening an existing design rather than ordering a new staple set immediately.
+- Use [scadnano](https://github.com/UC-Davis-molecular-computing/scadnano) for scripted lattice designs and large outline letters; use [ATHENA](https://github.com/lcbb/athena) for wireframe rings, pyramids and other mesh shapes. Use [oxView](https://github.com/sulcgroup/oxdna-viewer) for a geometry sanity check when relevant.
+- First custom target: a broad outline L or T, with arms and openings separated by several tip radii. A recognizable silhouette is more useful than fine pixels. [Published planar rings](https://www.nature.com/articles/nature24651) reach about 350 nm using origami subunits; revisit after a single-shape control. Defer the [classic hollow box](https://www.nature.com/articles/nature07971): its small cavity and [collapse under AFM](https://doi.org/10.1002/jemt.20962) complicate interpretation.
+- Before ordering custom staples, record source and license, exact scaffold, dimensions, design tool/version, and export a named 5′→3′ staple table for review. Keep design files in `designs/`, quotes and reviewed order manifests in `orders/`, and scan summaries in `imaging/` as they are added. No custom design is ready to order yet.
