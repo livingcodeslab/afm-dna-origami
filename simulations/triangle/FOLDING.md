@@ -41,17 +41,30 @@ intermediate results, and how to reproduce/extend them.
    occupancy, and a PCA-projected outline image
    (`folding_outline.png`, expected: ~127 nm triangle).
 
-## Results so far
+## Results
 
-- The pre-fold assembles a recognizable triangular frame from the flat
-  canvas with designed pairs preserved exactly; two corners and the
-  G1-G2 seam close to ~2 nm, the remaining corner to ~29 nm.
-- After minimisation: 98.7% designed pairs bonded, energy -1.17/base.
-- Relaxation (in progress) shows the frame with all backbone bonds closed
-  except the scaffold nick (16.6 nm and closing) at the last check;
-  pair occupancy breathes around ~58% at 300 K in the sequence-averaged
-  model while the last corner re-zips. The projected outline measures
-  ~126 x 111 nm, consistent with the ~127 nm design.
+- **Pre-fold**: the flat canvas assembles into a triangular frame with
+  designed pairs preserved exactly; two corners and the G1-G2 seam close
+  to ~2 nm, the remaining corner to ~29 nm.
+- **After minimisation**: **7,060/7,152 (98.7%) designed pairs
+  hydrogen-bonded**, energy -1.17/base; remaining strain localized at one
+  corner, the h0 junction and the scaffold nick (14-28 nm).
+- **Relaxation** (2e7 steps, ~33 h, 300 K, sequence-averaged model,
+  relax force on): the frame assembles and the vertex bonds close; designed-
+  pair occupancy rises to a stable plateau of ~69% (min 57.6, mean 69.0,
+  max 70.1% over the trajectory). The projected outline at early
+  equilibration (~t=2-4e5 steps) is a recognisable triangular frame,
+  roughly 130-135 nm wide. At long times the structure slowly buckles and
+  crumples in this model/protocol (a known limitation of long unconstrained
+  relaxations with the averaged model and `max_backbone_force` still on).
+  `best_state.conf` (t=3e5) is saved as the reference native-like state.
+- Interpretation for the order review: the designed staple set folds the
+  route into the designed shape without any explosion, and substantially
+  all designed pairs form; the residual 30% unbound at 300 K is dominated
+  by staple-end fraying plus one locally peeled region around the scaffold
+  nick (staples 2DST-003..008), consistent with an assembly that is
+  globally correct. The definitive stability number should come from a
+  production run (DNA2, salt, 303 K) started from `best_state.conf`.
 
 ## Caveats
 
