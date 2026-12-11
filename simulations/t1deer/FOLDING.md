@@ -25,13 +25,14 @@ same pipeline as the large sharp triangle.
 
 ## Result
 
-At ~3×10^5 steps: **91% of designed pairs hydrogen-bonded**, all backbone
-bonds closed (worst 1.4 nm), projected/3D outline shows a flat, hollow
-triangular frame of ~50–60 nm — the design folds cleanly with no
-explosion, peeling, or collapse in this window. This is consistent with
-the design being scaffold-sequence-selected for folding performance and
-supports the order (staples as a set + separate synthetic ssDNA scaffold
-quote, see `orders/README.md`).
+The full 2e7-step relaxation (~11 h) completes with **91.2% of designed
+pairs hydrogen-bonded** (stable 91.1-91.5% plateau over the final frames),
+all backbone bonds closed (worst 1.4 nm), energy -1.19/base. The frame
+holds a flat, hollow triangular outline of ~50-60 nm throughout — no
+peeling, no collapse, no explosion. This is consistent with the design
+being scaffold-sequence-selected for folding performance and supports the
+order (staples as a set + separate synthetic ssDNA scaffold quote, see
+`orders/README.md`).
 
 ## Files
 

@@ -9,3 +9,4 @@ simulations/triangle/energy_*.dat
 simulations/triangle/*.log
 simulations/triangle/run_pf*.log
 simulations/triangle/*.log
+simulations/*/trajectory_*.dat
