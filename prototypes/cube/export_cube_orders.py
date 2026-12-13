@@ -7,6 +7,7 @@ import primer3
 import scadnano as sc
 
 REPO = Path(__file__).parent
+(REPO / "orders").mkdir(exist_ok=True)
 
 
 def main():

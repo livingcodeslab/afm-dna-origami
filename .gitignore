@@ -25,3 +25,15 @@ simulations/cube32/stage1.dat
 simulations/*/min_c.log
 simulations/*/energy_relax.dat
 simulations/*/trajectory_relax.dat
+simulations/cube8/trajectory_final.dat
+simulations/cube16/trajectory_final.dat
+simulations/cube32/trajectory_final.dat
+simulations/cube8/energy_final.dat
+simulations/cube16/energy_final.dat
+simulations/cube32/energy_final.dat
+simulations/cube8/final.conf
+simulations/cube16/final.conf
+simulations/cube32/final.conf
+simulations/cube8/current.conf
+simulations/cube16/current.conf
+simulations/cube32/current.conf

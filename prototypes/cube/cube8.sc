@@ -6,71 +6,71 @@
   "groups": {
     "edge0": {
       "position": {"x": 0.0, "y": 0.0, "z": 0.0},
-      "roll": 6.414935289266868,
+      "roll": 40.567699674259416,
       "grid": "none"
     },
     "edge1": {
       "position": {"x": 0.0, "y": 0.0, "z": -2.4492935982947064e-16},
       "pitch": 90.0,
-      "roll": 53.04472531242965,
+      "roll": 36.49349924704074,
       "grid": "none"
     },
     "edge2": {
       "position": {"x": 0.0, "y": 0.0, "z": -2.4492935982947064e-16},
-      "roll": 45.248469828842744,
+      "roll": 43.20653910156446,
       "yaw": 90.0,
       "grid": "none"
     },
     "edge3": {
       "position": {"x": 7.999999999999999, "y": 8.0, "z": 8.0},
-      "roll": 48.62103553676704,
+      "roll": 44.55599429987018,
       "yaw": 180.0,
       "grid": "none"
     },
     "edge4": {
       "position": {"x": 8.0, "y": 8.0, "z": 8.0},
       "pitch": -90.0,
-      "roll": 4.878554218353143,
+      "roll": 2.9931109880017224,
       "grid": "none"
     },
     "edge5": {
       "position": {"x": 8.0, "y": 8.0, "z": 8.0},
-      "roll": 17.537437867517035,
+      "roll": 34.89666837600844,
       "yaw": -90.0,
       "grid": "none"
     },
     "edge6": {
       "position": {"x": 0.0, "y": 0.0, "z": 8.0},
       "pitch": 90.0,
-      "roll": 58.961518742302516,
+      "roll": 31.675308758177636,
       "grid": "none"
     },
     "edge7": {
       "position": {"x": 0.0, "y": 0.0, "z": 8.0},
-      "roll": 80.78167458560864,
+      "roll": 67.8882269283406,
       "yaw": 90.0,
       "grid": "none"
     },
     "edge8": {
       "position": {"x": 0.0, "y": 8.0, "z": 0.0},
-      "roll": 4.726934968133195,
+      "roll": 8.045242564853318,
       "grid": "none"
     },
     "edge9": {
       "position": {"x": 0.0, "y": 8.0, "z": -2.4492935982947064e-16},
-      "roll": 44.34344184298803,
+      "roll": 48.26981658965076,
       "yaw": 90.0,
       "grid": "none"
     },
     "edge10": {
       "position": {"x": 8.0, "y": 0.0, "z": 0.0},
-      "roll": 11.120681623950812,
+      "roll": 17.864200513576037,
       "grid": "none"
     },
     "edge11": {
       "position": {"x": 8.0, "y": 0.0, "z": -2.4492935982947064e-16},
       "pitch": 90.0,
-      "roll": 48.006971398641156,
+      "roll": 51.00752946141216,
       "grid": "none"
     }
   },
@@ -521,30 +521,22 @@
     },
     {
       "color": "#007200",
-      "sequence": "TCAGGCTGGAACGTGG",
+      "sequence": "TATTACGCGAACCCTA",
       "domains": [
-        {"helix": 11, "forward": false, "start": 0, "end": 8},
-        {"helix": 0, "forward": true, "start": 0, "end": 8}
+        {"helix": 9, "forward": false, "start": 0, "end": 8},
+        {"helix": 2, "forward": true, "start": 0, "end": 8}
       ]
     },
     {
       "color": "#cc0000",
-      "sequence": "CTAAATCGCAGCTGGC",
+      "sequence": "GAACCATCCCAGGGTT",
       "domains": [
-        {"helix": 3, "forward": false, "start": 0, "end": 8},
-        {"helix": 8, "forward": true, "start": 0, "end": 8}
+        {"helix": 5, "forward": false, "start": 0, "end": 8},
+        {"helix": 6, "forward": true, "start": 0, "end": 8}
       ]
     },
     {
       "color": "#f7931e",
-      "sequence": "AAGCCGGCCACTCCAG",
-      "domains": [
-        {"helix": 1, "forward": false, "start": 0, "end": 8},
-        {"helix": 13, "forward": true, "start": 0, "end": 8}
-      ]
-    },
-    {
-      "color": "#f74308",
       "sequence": "AACCGTGCACCCAAAT",
       "domains": [
         {"helix": 16, "forward": false, "start": 0, "end": 8},
@@ -552,15 +544,15 @@
       ]
     },
     {
-      "color": "#57bb00",
-      "sequence": "GAAGATCGCGCAACTG",
+      "color": "#f74308",
+      "sequence": "AAGCCGGCCACTCCAG",
       "domains": [
-        {"helix": 14, "forward": false, "start": 0, "end": 8},
-        {"helix": 10, "forward": true, "start": 0, "end": 8}
+        {"helix": 1, "forward": false, "start": 0, "end": 8},
+        {"helix": 13, "forward": true, "start": 0, "end": 8}
       ]
     },
     {
-      "color": "#888888",
+      "color": "#57bb00",
       "sequence": "GGGTAACGGTAATGGG",
       "domains": [
         {"helix": 7, "forward": false, "start": 0, "end": 8},
@@ -568,19 +560,27 @@
       ]
     },
     {
-      "color": "#32b86c",
-      "sequence": "CCACTATTGAGGTGCC",
+      "color": "#888888",
+      "sequence": "GAAGATCGCGCAACTG",
       "domains": [
-        {"helix": 38, "forward": false, "start": 0, "end": 8},
-        {"helix": 3, "forward": false, "start": 16, "end": 24}
+        {"helix": 14, "forward": false, "start": 0, "end": 8},
+        {"helix": 10, "forward": true, "start": 0, "end": 8}
+      ]
+    },
+    {
+      "color": "#32b86c",
+      "sequence": "TATCAGGGCGATGGCC",
+      "domains": [
+        {"helix": 36, "forward": false, "start": 0, "end": 8},
+        {"helix": 5, "forward": false, "start": 16, "end": 24}
       ]
     },
     {
       "color": "#333333",
-      "sequence": "GAAGGGAATGGTGGTT",
+      "sequence": "CCCCGATTCGAGATAG",
       "domains": [
-        {"helix": 0, "forward": true, "start": 16, "end": 24},
-        {"helix": 41, "forward": true, "start": 0, "end": 8}
+        {"helix": 2, "forward": true, "start": 16, "end": 24},
+        {"helix": 39, "forward": true, "start": 0, "end": 8}
       ]
     },
     {
@@ -601,30 +601,6 @@
     },
     {
       "color": "#7300de",
-      "sequence": "TGAGAGATCGAGATAG",
-      "domains": [
-        {"helix": 44, "forward": false, "start": 0, "end": 8},
-        {"helix": 39, "forward": true, "start": 0, "end": 8}
-      ]
-    },
-    {
-      "color": "#aaaa00",
-      "sequence": "TATCAGGGGAGAAAGG",
-      "domains": [
-        {"helix": 36, "forward": false, "start": 0, "end": 8},
-        {"helix": 47, "forward": true, "start": 0, "end": 8}
-      ]
-    },
-    {
-      "color": "#b8056c",
-      "sequence": "GATGTGCTGGAGAAGC",
-      "domains": [
-        {"helix": 8, "forward": true, "start": 16, "end": 24},
-        {"helix": 51, "forward": true, "start": 0, "end": 8}
-      ]
-    },
-    {
-      "color": "#007200",
       "sequence": "ATTCAAAAAAGCGCCA",
       "domains": [
         {"helix": 48, "forward": false, "start": 0, "end": 8},
@@ -632,15 +608,15 @@
       ]
     },
     {
-      "color": "#cc0000",
-      "sequence": "GGCGATCGGAATTCGT",
+      "color": "#aaaa00",
+      "sequence": "GATGTGCTGGAGAAGC",
       "domains": [
-        {"helix": 10, "forward": true, "start": 16, "end": 24},
-        {"helix": 56, "forward": true, "start": 0, "end": 8}
+        {"helix": 8, "forward": true, "start": 16, "end": 24},
+        {"helix": 51, "forward": true, "start": 0, "end": 8}
       ]
     },
     {
-      "color": "#f7931e",
+      "color": "#b8056c",
       "sequence": "GTGCCAAGGCAAGGCG",
       "domains": [
         {"helix": 59, "forward": false, "start": 0, "end": 8},
@@ -648,7 +624,15 @@
       ]
     },
     {
-      "color": "#f74308",
+      "color": "#007200",
+      "sequence": "GGCGATCGGAATTCGT",
+      "domains": [
+        {"helix": 10, "forward": true, "start": 16, "end": 24},
+        {"helix": 56, "forward": true, "start": 0, "end": 8}
+      ]
+    },
+    {
+      "color": "#cc0000",
       "sequence": "TGTTATCCTATATTTT",
       "domains": [
         {"helix": 55, "forward": false, "start": 0, "end": 8},
@@ -656,7 +640,7 @@
       ]
     },
     {
-      "color": "#57bb00",
+      "color": "#f7931e",
       "sequence": "CTTTTGCGCTTGCATG",
       "domains": [
         {"helix": 52, "forward": false, "start": 0, "end": 8},
@@ -664,7 +648,7 @@
       ]
     },
     {
-      "color": "#888888",
+      "color": "#f74308",
       "sequence": "AAATAATTTAGATGGG",
       "domains": [
         {"helix": 64, "forward": false, "start": 0, "end": 8},
@@ -672,7 +656,7 @@
       ]
     },
     {
-      "color": "#32b86c",
+      "color": "#57bb00",
       "sequence": "CCGGCACCGAGTAACA",
       "domains": [
         {"helix": 13, "forward": true, "start": 16, "end": 24},
@@ -680,7 +664,7 @@
       ]
     },
     {
-      "color": "#333333",
+      "color": "#888888",
       "sequence": "GAAAAGGTACAGTATC",
       "domains": [
         {"helix": 70, "forward": false, "start": 0, "end": 8},
@@ -688,7 +672,7 @@
       ]
     },
     {
-      "color": "#320096",
+      "color": "#32b86c",
       "sequence": "CGTTGGTGCAGGCAAG",
       "domains": [
         {"helix": 17, "forward": true, "start": 16, "end": 24},
@@ -696,7 +680,7 @@
       ]
     },
     {
-      "color": "#03b6a2",
+      "color": "#333333",
       "sequence": "GATTGACCAATAACCT",
       "domains": [
         {"helix": 60, "forward": false, "start": 0, "end": 8},
@@ -704,7 +688,7 @@
       ]
     },
     {
-      "color": "#7300de",
+      "color": "#320096",
       "sequence": "AAATCATACGCGTCTG",
       "domains": [
         {"helix": 68, "forward": false, "start": 0, "end": 8},
@@ -712,7 +696,7 @@
       ]
     },
     {
-      "color": "#aaaa00",
+      "color": "#03b6a2",
       "sequence": "CCCAAAAAAGCCGGAA",
       "domains": [
         {"helix": 27, "forward": false, "start": 0, "end": 8},
@@ -720,7 +704,7 @@
       ]
     },
     {
-      "color": "#b8056c",
+      "color": "#7300de",
       "sequence": "TCGGGAAAGTTAAAAT",
       "domains": [
         {"helix": 20, "forward": false, "start": 0, "end": 8},
@@ -728,7 +712,7 @@
       ]
     },
     {
-      "color": "#007200",
+      "color": "#aaaa00",
       "sequence": "GGTTTGCCCCTGTCGT",
       "domains": [
         {"helix": 31, "forward": false, "start": 0, "end": 8},
@@ -736,7 +720,7 @@
       ]
     },
     {
-      "color": "#cc0000",
+      "color": "#b8056c",
       "sequence": "GTGAGCTATGGTTTTT",
       "domains": [
         {"helix": 22, "forward": false, "start": 0, "end": 8},
@@ -744,23 +728,23 @@
       ]
     },
     {
+      "color": "#007200",
+      "sequence": "CGCCAGGGCAGGAAGA",
+      "domains": [
+        {"helix": 35, "forward": false, "start": 0, "end": 8},
+        {"helix": 26, "forward": true, "start": 0, "end": 8}
+      ]
+    },
+    {
+      "color": "#cc0000",
+      "sequence": "AAAACTAGCCGCCTGG",
+      "domains": [
+        {"helix": 29, "forward": false, "start": 0, "end": 8},
+        {"helix": 32, "forward": true, "start": 0, "end": 8}
+      ]
+    },
+    {
       "color": "#f7931e",
-      "sequence": "AATATTTTCCAGCAGG",
-      "domains": [
-        {"helix": 25, "forward": false, "start": 0, "end": 8},
-        {"helix": 30, "forward": true, "start": 0, "end": 8}
-      ]
-    },
-    {
-      "color": "#f74308",
-      "sequence": "GCCCTTCACATGTCAA",
-      "domains": [
-        {"helix": 33, "forward": false, "start": 0, "end": 8},
-        {"helix": 28, "forward": true, "start": 0, "end": 8}
-      ]
-    },
-    {
-      "color": "#57bb00",
       "sequence": "TCGACTCTCTGGGGTG",
       "domains": [
         {"helix": 58, "forward": true, "start": 16, "end": 24},
@@ -768,7 +752,7 @@
       ]
     },
     {
-      "color": "#888888",
+      "color": "#f74308",
       "sequence": "CATTAATGGTTTCCTG",
       "domains": [
         {"helix": 19, "forward": true, "start": 16, "end": 24},
@@ -776,15 +760,7 @@
       ]
     },
     {
-      "color": "#32b86c",
-      "sequence": "TGTAAAGCAGCATTAA",
-      "domains": [
-        {"helix": 23, "forward": true, "start": 16, "end": 24},
-        {"helix": 68, "forward": false, "start": 16, "end": 24}
-      ]
-    },
-    {
-      "color": "#333333",
+      "color": "#57bb00",
       "sequence": "ATATTTTCACTGCCCG",
       "domains": [
         {"helix": 71, "forward": true, "start": 16, "end": 24},
@@ -792,7 +768,15 @@
       ]
     },
     {
-      "color": "#320096",
+      "color": "#888888",
+      "sequence": "TGTAAAGCAGCATTAA",
+      "domains": [
+        {"helix": 23, "forward": true, "start": 16, "end": 24},
+        {"helix": 68, "forward": false, "start": 16, "end": 24}
+      ]
+    },
+    {
+      "color": "#32b86c",
       "sequence": "TCATAGCTATTTGGGG",
       "domains": [
         {"helix": 56, "forward": true, "start": 16, "end": 24},
@@ -800,7 +784,7 @@
       ]
     },
     {
-      "color": "#03b6a2",
+      "color": "#333333",
       "sequence": "TTAGCAAATGTAAAAC",
       "domains": [
         {"helix": 67, "forward": true, "start": 16, "end": 24},
@@ -808,7 +792,7 @@
       ]
     },
     {
-      "color": "#7300de",
+      "color": "#320096",
       "sequence": "GCAAATATAGAGGGTA",
       "domains": [
         {"helix": 26, "forward": true, "start": 16, "end": 24},
@@ -816,7 +800,7 @@
       ]
     },
     {
-      "color": "#aaaa00",
+      "color": "#03b6a2",
       "sequence": "AGTCAAATGATGAACG",
       "domains": [
         {"helix": 47, "forward": true, "start": 16, "end": 24},
@@ -824,7 +808,7 @@
       ]
     },
     {
-      "color": "#b8056c",
+      "color": "#7300de",
       "sequence": "GTAGCCAGTGATAATC",
       "domains": [
         {"helix": 63, "forward": true, "start": 16, "end": 24},
@@ -832,7 +816,7 @@
       ]
     },
     {
-      "color": "#007200",
+      "color": "#aaaa00",
       "sequence": "AATTTTTGGTGGGAAC",
       "domains": [
         {"helix": 24, "forward": true, "start": 16, "end": 24},
@@ -840,7 +824,7 @@
       ]
     },
     {
-      "color": "#cc0000",
+      "color": "#b8056c",
       "sequence": "GATTCTCCCTGAGAGT",
       "domains": [
         {"helix": 61, "forward": true, "start": 16, "end": 24},
@@ -848,7 +832,7 @@
       ]
     },
     {
-      "color": "#f7931e",
+      "color": "#007200",
       "sequence": "AATGCCGGATAGGAAC",
       "domains": [
         {"helix": 45, "forward": true, "start": 16, "end": 24},
@@ -856,7 +840,7 @@
       ]
     },
     {
-      "color": "#f74308",
+      "color": "#cc0000",
       "sequence": "CTGTTTGACCCTTATA",
       "domains": [
         {"helix": 30, "forward": true, "start": 16, "end": 24},
@@ -864,7 +848,7 @@
       ]
     },
     {
-      "color": "#57bb00",
+      "color": "#f7931e",
       "sequence": "AACGTCAACGGGCAAC",
       "domains": [
         {"helix": 37, "forward": true, "start": 16, "end": 24},
@@ -872,7 +856,7 @@
       ]
     },
     {
-      "color": "#888888",
+      "color": "#f74308",
       "sequence": "TGCCTGAGGCAAGCGG",
       "domains": [
         {"helix": 49, "forward": true, "start": 16, "end": 24},
@@ -880,7 +864,7 @@
       ]
     },
     {
-      "color": "#32b86c",
+      "color": "#57bb00",
       "sequence": "CAGTGAGATTATGACC",
       "domains": [
         {"helix": 34, "forward": true, "start": 16, "end": 24},
@@ -888,7 +872,7 @@
       ]
     },
     {
-      "color": "#333333",
+      "color": "#888888",
       "sequence": "CAACGCAAAGTTTGGA",
       "domains": [
         {"helix": 51, "forward": true, "start": 16, "end": 24},
@@ -896,7 +880,7 @@
       ]
     },
     {
-      "color": "#320096",
+      "color": "#32b86c",
       "sequence": "GGCAAAATTAATGTGT",
       "domains": [
         {"helix": 41, "forward": true, "start": 16, "end": 24},

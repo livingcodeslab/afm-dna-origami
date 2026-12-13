@@ -151,7 +151,7 @@ def q_first(e, k, v):
     return scaffold_forward(e, k) == (side == 0)
 
 
-def main(size=8.0, vertex_staples=True, outtag=None):
+def main(size=8.0, vertex_staples=True, outtag=None, seed=42):
     L = size
     bases = int(round(L / VSTEP))
     tag = outtag or f"cube{int(size)}"
@@ -179,11 +179,12 @@ def main(size=8.0, vertex_staples=True, outtag=None):
                     d, _, _ = vp(e, f, v, rr)
                     mask = np.array([[q_first(e, ka, v) != q_first(f, kb, v)
                                       for kb in range(6)] for ka in range(6)])
-                    dd = np.where(mask, d, 10.0)
+                    good = mask & (d >= 0.45) & (d <= 1.6)
+                    dd = np.where(good, d, 10.0)
                     tot += np.sort(dd.ravel())[:3].sum()
         return tot
 
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(seed)
     x0 = rng.uniform(0, 60, 12)
     res = minimize(cost, x0, method="Nelder-Mead",
                    options=dict(maxiter=6000, xatol=0.5, fatol=0.1))
@@ -268,7 +269,7 @@ def main(size=8.0, vertex_staples=True, outtag=None):
                             cand.append((d[ka, kb], ka, kb))
                     cand.sort()
                     for dist, ka, kb in cand:
-                        if dist > 1.6 or ka in used_v[e] or kb in used_v[f]:
+                        if dist < 0.4 or dist > 1.6 or ka in used_v[e] or kb in used_v[f]:
                             continue
                         used_v[e].add(ka)
                         used_v[f].add(kb)
@@ -393,6 +394,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", type=float, default=8.0)
     ap.add_argument("--out-tag", default=None)
+    ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--no-vertex-staples", action="store_true")
     a = ap.parse_args()
-    main(a.size, not a.no_vertex_staples, a.out_tag)
+    main(a.size, not a.no_vertex_staples, a.out_tag, a.seed)

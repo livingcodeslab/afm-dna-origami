@@ -61,6 +61,7 @@ def domain_indices(dm, base0, bases, at_end):
 
 def main():
     d, scaf, pos, base0, n = load(Path(sys.argv[3]))
+    scaf_domains = [dm for st in d.strands if st.is_scaffold for dm in st.domains]
     size_guess = None
     # size from mean edge length in the design
     lens = []
@@ -83,8 +84,8 @@ def main():
     for e, (va, vb) in enumerate(EDGES):
         for v, side in ((va, 0), (vb, 1)):
             pts = []
-            for dm in scaf.domains:
-                if not isinstance(dm, sc.Domain) or dm.helix // 6 != e:
+            for dm in scaf_domains:
+                if dm.helix // 6 != e:
                     continue
                 idx = domain_indices(dm, base0, 3, at_end=(side == 1))
                 pts.extend(pos[idx] * NM)

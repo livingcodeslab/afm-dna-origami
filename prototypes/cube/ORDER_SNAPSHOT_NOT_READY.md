@@ -1,6 +1,7 @@
 # Order manifests — 6HB cube series (DRAFT FOR REVIEW)
 
-Status: **draft, not yet ordered.** 3D companion designs to the L. All
+Status: **prototype snapshots only — NOT order-ready.** See README.md.
+All
 three use the same Thermo Fisher/NEB M13mp18 scaffold and are verified
 in simulation to hold their cubic geometry to ~0.3–0.4 nm mean vertex
 error after minimization.
@@ -9,9 +10,9 @@ error after minimization.
 
 | Design | Size (edge) | Staples | Scaffold use | IDT file |
 | --- | --- | --- | --- | --- |
-| cube8 | ~8.2 nm | 84 (16 nt) | 1,728 / 7,249 nt | `cube8_idt_bulk.idt` |
-| cube16 | ~16.0 nm | 120 (16–32 nt) | 3,384 / 7,249 nt | `cube16_idt_bulk.idt` |
-| cube32 | ~32.0 nm | 336 (16–20 nt) | 6,768 / 7,249 nt | `cube32_idt_bulk.idt` |
+| cube8 | ~8.2 nm | 82 (16 nt) | 1,728 / 7,249 nt | `cube8_idt_bulk.idt` |
+| cube16 | ~16.0 nm | 116 (16–32 nt) | 3,384 / 7,249 nt | `cube16_idt_bulk.idt` |
+| cube32 | ~32.0 nm | 334 (16–20 nt) | 6,768 / 7,249 nt | `cube32_idt_bulk.idt` |
 
 - Scaffold: **Thermo Fisher/NEB M13mp18 ssDNA**, same as the L. The
   unused part of the M13 route (7,249 − used) is loop-out slack in the
@@ -23,13 +24,13 @@ error after minimization.
 
 ## Design and verification
 
-- Generator: `build_cube.py`. Calibrated Euler orientation
+- Generator: `build_cube.py` (seed 42 for 8/32; seed 3 for 16; the roll optimizer has multiple valid local minima and these seeds were checked). Calibrated Euler orientation
   (`R = Ry(yaw) Rx(-pitch) Rz(roll)`, local z = helix axis); rolls
   optimized per vertex for close, orientation-valid crossovers.
 - 12 edges per cube, each a 6-helix bundle. Intra-edge U-staples cover
-  the central region; 48 vertex-linker strands per cube tie adjacent
-  edges' terminal 8-nt domains together at the corners (one linker per
-  helix end at most).
+  the central region; 46 vertex-linker strands per cube (44 for cube16)
+  tie adjacent edges' terminal 8-nt domains together at the corners (one
+  linker per helix end at most).
 - Numerical verification (`cube_check.py`) after minimisation:
 
 | Cube | Mean vertex error (rigid-aligned) | Max vertex error | Occupancy |
@@ -48,6 +49,6 @@ estimates.
   4 nt per phase, 16-nt oligos); the 16/32-nm designs have full central
   coverage and 16–32-nt oligos. Full-scale relax stability runs are in
   progress and will be appended to `simulations/cubes_README.md`.
-- 48 linkers per cube leave 48 of 144 vertex helix-ends (1/3) unlinked;
-  all are terminal 8-nt overhangs, which may fray but don't compromise
-  the edge network.
+- 46 linkers per cube (44 for cube16) leave 48–52 of 144 vertex
+  helix-ends unlinked; all are terminal 8-nt overhangs, which may fray
+  but don't compromise the edge network.
