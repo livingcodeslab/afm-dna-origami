@@ -15,7 +15,7 @@ JSON, sequence CSV), `c.top`/`c.dat` (tacoxDNA conversion), `min.top`/
 | `domino211m/` | 2×1×1 shared face, mitered joints | 2 cells | 12 / 20 | 6,200 nt M13 | 148 | 100% / 0.08 nm | 99.73% / 1.64 nm mean, 51×33×33 nm |
 | `tetra42/` | tetrahedron (all triangles) | 4 triangular faces | 4 / 6 | 1,452 nt M13 | 36 | 100% / 0.12 nm | 99.72% / 2.00 nm mean, 29×27×24 nm |
 | `octa42/` | octahedron (all triangles) | 8 triangular faces | 6 / 12 | 2,904 nt M13 | 72 | 100% / 0.10 nm | 99.76% / 2.62 nm mean, 35×34×33 nm |
-| `cube111m/` | cube, mitered joints | 1 cell | 8 / 12 | 3,704 nt M13 | 86 | 100% / 0.08 nm | see `dynamics_100k.csv` |
+| `cube111m/` | cube, mitered joints | 1 cell | 8 / 12 | 3,704 nt M13 | 86 | 100% / 0.08 nm | 99.49% / 1.17 nm mean, 30×30×29 nm |
 | `tricube42/` | triangulated cube (6 face diagonals) | 6 square faces, each split | 8 / 18 | 5,112 nt M13 | 127 | 99.75% / 0.08 nm | 99.73% / 3.58 nm mean, 41×40×37 nm |
 | `slab221/` | 2×2×1 shared faces | 4 cells | 18 / 32 | 7,896 nt ss8064 | 192 | design only | not run (needs p8064) |
 
@@ -48,8 +48,11 @@ mitered domino 1.08 vs plain cube 1.31, flat domino 1.39, triangulated cube
 1.46.  The triangulated cube is the exception because its six 5-arm vertices
 are not clean TALOS junctions (99.75% pair occupancy after min; 13 pairs sit
 just outside the HB cutoff at 0.81–1.09 oxDNA units) and it distorts fastest.
-So both geometry (triangulation) and junction quality matter; the mitered
-joints are currently the best single lever.
+So both geometry (triangulation) and junction quality matter.  The cleanest
+controlled comparison is flat cube (D1) vs mitered cube (cube111m): same
+1×1×1 shape, same 12 edges, only the vertex mode differs; 100k RMSD drops from
+2.46 to 1.17 nm and the relative box growth from 1.31 to 1.05.  Mitered
+joints are the strongest single lever found so far.
 
 ## Runtime notes
 

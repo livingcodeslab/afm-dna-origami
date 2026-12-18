@@ -156,7 +156,7 @@ wireframe) and `D1/vis_final.png` (the swollen 2×10^6-step state).
 | domino211m (mitered) | 100% / 0.08 nm / 47.2 nm | 99.73% / 1.64 nm / 51×33×33 nm | — |
 | tetra42 (tetrahedron) | 100% / 0.12 nm / 22.8 nm | 99.72% / 2.00 nm / 29×27×24 nm | — |
 | octa42 (octahedron) | 100% / 0.10 nm / 29.9 nm | 99.76% / 2.62 nm / 35×34×33 nm | — |
-| cube111m (mitered cube) | 100% / 0.08 nm / 28.3 nm | running | — |
+| cube111m (mitered cube) | 100% / 0.08 nm / 28.3 nm | 99.49% / 1.17 nm / 30×30×29 nm | — |
 | tricube42 (braced cube) | 99.75% / 0.08 nm / 26.5 nm | 99.73% / 3.58 nm / 41×40×37 nm | — |
 
 At 100k steps the two-cell domino has distorted by almost the same RMSD as the
@@ -176,9 +176,15 @@ is the main lever on room-temperature shape stability in oxDNA1.
 
 The architectural lesson so far: scaffold cost per cell improves with shared
 faces (12 → 10 → 8 → 6 edges/cell for 1, 2, 4, 8 cells), but the weak points
-are the junctions.  Future iterations should stiffen joints (more
-crossovers at vertices, mitered or double-layered corners) and/or use
-oxDNA2 with salt before adding more cells.
+are the junctions.  The cleanest comparison is flat cube (D1) vs mitered cube
+(cube111m), same 1×1×1 shape and 12 edges, only the vertex mode differs: 100k
+mean RMSD drops 2.46 → 1.17 nm and extent growth 1.31 → 1.05.  Isostatic
+trusses (tetra 2.00 nm / 1.19×, octa 2.62 nm / 1.16×) also do better than the
+unbraced cube; a triangulated cube with 5-arm vertices is worse (3.58 nm /
+1.46×) because those junctions are strained.  Most promising next steps:
+mitered joints on the larger networks (the mitered domino is already 1.64 nm
+/ 1.08×) and double-layered or extra-crossovers at vertices; the 2×2×1 slab
+needs p8064 rather than M13.
 
 The tricube result is a caution: although its 1-skeleton is isostatic
 (Maxwell count 3V-6 = E = 18), its six 5-arm vertices are not clean TALOS
