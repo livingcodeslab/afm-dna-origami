@@ -1,0 +1,25 @@
+{
+  "name": "tricube42m",
+  "steps": 100000,
+  "occupancy_pct": 99.86,
+  "designed_pairs": 7140,
+  "rmsd_mean_nm": 2.22,
+  "rmsd_max_nm": 6.03,
+  "extent_nm": [
+    41.9013223648071,
+    40.313094329833994,
+    40.09174880981449
+  ],
+  "min_extent_nm": [
+    34.71661598,
+    36.24210295,
+    37.18891179
+  ],
+  "box_growth_ratio": 1.131,
+  "box_growth_ratio_xyz": [
+    1.207,
+    1.112,
+    1.078
+  ],
+  "energy_per_nt": -1.454819
+}

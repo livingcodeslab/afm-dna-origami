@@ -18,8 +18,11 @@ SPECS = [
     ("domino211 flat (20)", HERE / "domino211" / "dynamics_100k.csv", "#1f77b4", 32.86),
     ("domino211m mitered", HERE / "domino211m" / "dynamics_100k.csv", "#2ca02c", 35.94),
     ("tetra42 (6 edges)", HERE / "tetra42" / "dynamics_100k.csv", "#ff7f0e", 22.14),
+    ("tetra42m mitered", HERE / "tetra42m" / "dynamics_100k.csv", "#ffbb78", 30.03),
     ("octa42 (12 edges)", HERE / "octa42" / "dynamics_100k.csv", "#9467bd", 29.86),
+    ("octa42m mitered", HERE / "octa42m" / "dynamics_100k.csv", "#c5b0d5", 42.04),
     ("tricube42 braced (18)", HERE / "tricube42" / "dynamics_100k.csv", "#d62728", 26.47),
+    ("tricube42m mitered", HERE / "tricube42m" / "dynamics_100k.csv", "#ff9896", 36.05),
     ("cube111m mitered", HERE / "cube111m" / "dynamics_100k.csv", "#8c564b", 28.28),
 ]
 

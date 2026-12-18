@@ -1,0 +1,25 @@
+{
+  "name": "octa42m",
+  "steps": 100000,
+  "occupancy_pct": 99.68,
+  "designed_pairs": 3696,
+  "rmsd_mean_nm": 1.22,
+  "rmsd_max_nm": 4.39,
+  "extent_nm": [
+    40.456673526763915,
+    38.932024288177466,
+    39.893540096282955
+  ],
+  "min_extent_nm": [
+    42.11343396,
+    41.87452549,
+    42.11913459
+  ],
+  "box_growth_ratio": 0.946,
+  "box_growth_ratio_xyz": [
+    0.961,
+    0.93,
+    0.947
+  ],
+  "energy_per_nt": -1.437422
+}

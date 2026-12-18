@@ -1,0 +1,23 @@
+{
+  "name": "tricube42m",
+  "size": null,
+  "zero_bond_atoms": 210,
+  "min_energy_per_nt": -1.721136,
+  "occupancy_pct": 99.99,
+  "designed_pairs": 7140,
+  "rmsd_mean_nm": 0.08,
+  "rmsd_max_nm": 0.32,
+  "extent_nm": [
+    34.71661598,
+    36.24210295,
+    37.18891179
+  ],
+  "m13_offset": -1,
+  "m13_match": false,
+  "scaffold_kind": "ss8064 (assumed from TALOS length rule)",
+  "pairs_checked": 7140,
+  "non_complementary": 0,
+  "scaffold_nt": 7507,
+  "n_staples": 174,
+  "staple_nt": 7663
+}

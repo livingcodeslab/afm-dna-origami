@@ -20,9 +20,12 @@ past 100k steps: its 100k files are the preliminary result, and
 | `domino211/` | 2×1×1 shared face | 2 cells | 12 / 20 | 5,000 nt M13 | 120 | 100% / 0.10 nm | 100k: 99.66% / 2.72 nm mean, 59×40×38 nm (preliminary); **2e6: 99.14% / 4.65 nm mean, 57×39×43 nm** |
 | `domino211m/` | 2×1×1 shared face, mitered joints | 2 cells | 12 / 20 | 6,200 nt M13 | 148 | 100% / 0.08 nm | 99.73% / 1.64 nm mean, 51×33×33 nm |
 | `tetra42/` | tetrahedron (all triangles) | 4 triangular faces | 4 / 6 | 1,452 nt M13 | 36 | 100% / 0.12 nm | 99.72% / 2.00 nm mean, 29×27×24 nm |
+| `tetra42m/` | tetrahedron, mitered joints | 4 triangular faces | 4 / 6 | 2,118 nt M13 | 48 | 100% / 0.10 nm | 99.95% / 1.04 nm mean, 29×30×28 nm |
 | `octa42/` | octahedron (all triangles) | 8 triangular faces | 6 / 12 | 2,904 nt M13 | 72 | 100% / 0.10 nm | 99.76% / 2.62 nm mean, 35×34×33 nm |
+| `octa42m/` | octahedron, mitered joints | 8 triangular faces | 6 / 12 | 3,846 nt M13 | 89 | 100% / 0.08 nm | 99.68% / 1.22 nm mean, 40×39×40 nm |
 | `cube111m/` | cube, mitered joints | 1 cell | 8 / 12 | 3,704 nt M13 | 86 | 100% / 0.08 nm | 99.49% / 1.17 nm mean, 30×30×29 nm |
 | `tricube42/` | triangulated cube (6 face diagonals) | 6 square faces, each split | 8 / 18 | 5,112 nt M13 | 127 | 99.75% / 0.08 nm | 99.73% / 3.58 nm mean, 41×40×37 nm |
+| `tricube42m/` | triangulated cube, mitered joints | 6 square faces, each split | 8 / 18 | 7,507 nt ss8064 | 174 | 99.99% / 0.08 nm | 99.86% / 2.22 nm mean, 42×40×40 nm |
 | `slab221/` | 2×2×1 shared faces | 4 cells | 18 / 32 | 7,896 nt ss8064 | 192 | design only | not run (needs p8064) |
 
 `D1` lives in the parent directory; the rest are in this directory.
@@ -30,6 +33,9 @@ past 100k steps: its 100k files are the preliminary result, and
 Measured TALOS designs that did not fit a single M13 strand and were not
 stored: 2×2×2 cube = 11,760 nt scaffold, 288 staples; TALOS #43 nested cube
 = 13,552 nt scaffold, 336 staples (both need lambda-scale scaffold).
+`tricube42m/` is above the 7,249-nt TALOS threshold, so TALOS emitted its
+ss8064 sequence class (7,507 nt scaffold, 174 staples); it fits p8064 but not
+M13, so a physical fold needs a p8064/custom ssDNA scaffold.
 
 ## Rigidity principle (Maxwell count)
 
@@ -61,6 +67,80 @@ controlled comparison is flat cube (D1) vs mitered cube (cube111m): same
 1×1×1 shape, same 12 edges, only the vertex mode differs; 100k RMSD drops from
 2.46 to 1.17 nm and the relative box growth from 1.31 to 1.05.  Mitered
 joints are the strongest single lever found so far.
+
+## Mitered trusses (vertex=2)
+
+`network_pipeline.py --vertex 2` was run on the same PLYs as the flat trusses
+(topologies verified V/F/E = 4/4/6, 6/8/12 and 8/12/18 for the tetrahedron,
+octahedron and triangulated cube).  TALOS's mitered junctions add base pairs
+at the joints and lengthen the routed edges, so the mitered designs are larger
+and not iso-edge-length; the controlled comparison is flat vs mitered vertex
+mode on the same PLY.
+
+| Design (flat → mitered) | Unique edge lengths (bp) | Scaffold / staples | Min occ / dNode RMSD | 100k occ | 100k dNode RMSD mean / max (nm) | 100k extent (nm) | Extent ratio vs min |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| tetra42 → tetra42m | 39/40/42 → 42/52/74 | 1,452/36 → 2,118/48 | 100% / 0.12 → 100% / 0.10 | 99.72% → 99.95% | 2.00 / 7.59 → 1.04 / 2.76 | 28.9×26.6×23.8 → 28.5×29.8×28.4 | 1.19 → 0.96 |
+| octa42 → octa42m | 39/40/42 → 42/46/66 | 2,904/72 → 3,846/89 | 100% / 0.10 → 100% / 0.08 | 99.76% → 99.68% | 2.62 / 9.28 → 1.22 / 4.39 | 35.5×34.4×33.2 → 40.5×38.9×39.9 | 1.16 → 0.95 |
+| tricube42 → tricube42m | 39/40/42/60/61/63 → 53/54/69/73/98 | 5,112/127 → 7,507/174 | 99.75% / 0.08 → 99.99% / 0.08 | 99.73% → 99.86% | 3.58 / 12.08 → 2.22 / 6.03 | 40.7×40.2×36.7 → 41.9×40.3×40.1 | 1.46 → 1.13 |
+
+Mitering cuts the 100k mean dNode RMSD by roughly half on all three isostatic
+trusses (tetra 2.00 → 1.04 nm, octa 2.62 → 1.22 nm, tricube 3.58 → 2.22 nm)
+and suppresses the extremes (max 7.59 → 2.76, 9.28 → 4.39, 12.08 → 6.03 nm).
+Pair occupancy stays high (99.68–99.95%); the mitered tetra and octa extents
+are a few percent smaller than their minimized extents (0.96× and 0.95×, no
+box growth), while mitered tricube grows only 1.13× vs 1.46× flat.  This
+extends the cube result (flat D1 2.46 nm → mitered cube111m 1.17 nm) to the
+stiffest isostatic trusses: junction mode is the dominant lever, and the
+mitered trusses are among the best 100k shape holders measured (tetra42m
+1.04 nm, cube111m 1.17 nm, octa42m 1.22 nm).  The mitered tricube
+is limited by the same imperfect 5-arm junctions as flat tricube42 (min
+occupancy 99.99%, 1 pair just outside the HB cutoff), not by vertex mode.
+
+## Why not pin corners in MD?
+
+Free MD after Kabsch alignment is the shape-fidelity acceptance gate.  Pinning
+corner nucleotides with harmonic traps suppresses the vertex hinge modes; it
+can therefore make global dNode RMSD artificially low and is not a validation
+of the free design.  Legitimate pinning is a diagnostic (localise compliance:
+vertex hinge motion vs edge deformation) or a surface-adsorption proxy.  Never
+report pinned RMSD as a stability metric.
+
+`tetra42/pinned_corners/` is that diagnostic (labelled `"diagnostic": true`
+in its JSON and the render titles).  `../talos_pinned.py prepare` finds the 4
+tetrahedron vertices by farthest-point sampling of the CNDO dNode cloud and
+selects every dNode whose design centroid is within 1.5 nm of a vertex:
+5 dNodes/vertex = 20 of 1,452 dNodes (1.38%), i.e. 40 of 2,988 nucleotide
+particles (1.34%).  Traps use oxDNA `MovingTrap` (`type = trap`, `rate = 0`,
+`stiff = 50` oxDNA energy/length² = 2,854 pN/nm; isolated-particle 3D RMS
+thermal excursion 0.066 nm) to the `min.dat` positions.  The 100k-step 300 K
+run uses the same 120-unit box and input as free tetra42 (CPU float; in this
+oxDNA build CUDA float segfaults when external forces are enabled while CUDA
+double works).  The RNG seed is independent (the free seed was not logged).
+The traps held: max trap-particle displacement 0.11 nm (mean 0.04), max
+vertex-centroid displacement 0.06 nm (mean 0.03).
+
+| tetra42 at 100k | free | pinned, 4 corners held |
+| --- | --- | --- |
+| designed-pair occupancy | 99.72% | 99.79% |
+| global dNode RMSD mean / max | 2.00 / 7.59 nm | 1.92 / 7.78 nm |
+| edge residual (interior-only Kabsch) mean / max | 1.99 / 7.59 nm | 1.93 / 7.78 nm |
+| vertex-neighborhood residual mean / max | 2.87 / 4.21 nm | 0.94 / 1.32 nm |
+| extent | 28.9×26.6×23.8 nm | 27.2×24.3×23.7 nm |
+| Rg | 11.08 nm | 10.81 nm |
+| potential / nt | −1.466 | −1.468 |
+
+Interpretation: holding the corners cuts the vertex-neighborhood residual from
+2.87 to 0.94 nm but leaves the interior-of-edge residual at ~1.9 nm and moves
+the global mean RMSD only −0.08 nm (2.00 → 1.92).  Tetra42's flexibility is
+therefore dominated by edge deformation, not vertex hinge motion; pinning
+does not even buy a low global RMSD on this truss.  That is why pinned RMSD
+cannot serve as the acceptance gate: it removes a real mode, the removed
+contribution is design-dependent, and the diagnostic is useful precisely for
+showing where the compliance lives.  Raw pinned artifacts (`input_relax_pinned.txt`,
+`external_forces_pinned.txt`, `pinning.json`, `dynamics_100k_pinned.csv`/`.png`,
+`t100k_pinned.dat`, `metrics_pinned.json`, `analysis_pinned.txt`,
+`vis_100k_pinned.png`, `spacefill_100k_pinned.png`) are under
+`tetra42/pinned_corners/`; the free tetra42 files are untouched.
 
 ## domino211 long-time run (2e6 steps, 300 K)
 
@@ -100,7 +180,7 @@ Anomalies checked while scoring the trajectory:
 ## Runtime notes
 
 `../network_pipeline.py --ply FILE --name NAME --out DIR [--vertex 2]` runs
-the whole loop.  `../talos_trajectory.py BASE TOP trajectory.dat PREFIX`
+the whole loop (`--vertex 2` produces the mitered joints).  `../talos_trajectory.py BASE TOP trajectory.dat PREFIX`
 scores every recorded frame (occupancy, PBC-unwrapped rigid-aligned dNode
 RMSD, extents, Rg).  The oxDNA relax input is `../D1/input_relax.txt`
 (CUDA, `backend_precision=float`, 300 K Langevin, dt=0.005, 2e6 steps).
@@ -113,12 +193,17 @@ renderer of the same frames: one shaded sphere per nucleotide at the base site
 (pos + 0.4*a1), z-buffered, scaffold red / staples blue.  It gives the
 external-surface view — solid ~2 nm duplex tubes with the grooves still
 visible — and is used for `spacefill_min.png`, `spacefill_100k.png`,
-`spacefill_2e6.png` and `cube111m/spacefill_cube111m_closeup.png`; keep
-`render_vis.py` ball-and-stick when strands or base pairs must be traced.
-`summarize_dynamics.py` still
-builds `dynamics_compare.png` from the `dynamics_100k.csv` files only (the
-cross-design 100k comparison, left as is); long-time curves are plotted per
-design, so far only `domino211/dynamics_2e6.png`.
+`spacefill_2e6.png`, `cube111m/spacefill_cube111m_closeup.png`, the new
+mitered `tetra42m/`, `octa42m/`, `tricube42m/` spacefill renders, and
+`tetra42/pinned_corners/spacefill_100k_pinned.png`; keep `render_vis.py`
+ball-and-stick when strands or base pairs must be traced.
+`../talos_pinned.py prepare ...` and `analyze ...` implement the pinned-corner
+diagnostic (vertex selection, external-forces file, edge/vertex RMSD
+separation); the saved tetra42 run is in `tetra42/pinned_corners/`.
+`summarize_dynamics.py` builds `dynamics_compare.png` from the
+`dynamics_100k.csv` files only (the cross-design 100k comparison, including
+the mitered truss and cube rows); long-time curves are plotted per design, so
+far only `domino211/dynamics_2e6.png`.
 
 ## Scaffold size / loop-out discussion
 

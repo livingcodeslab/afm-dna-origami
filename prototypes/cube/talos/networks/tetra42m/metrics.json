@@ -1,0 +1,23 @@
+{
+  "name": "tetra42m",
+  "size": null,
+  "zero_bond_atoms": 60,
+  "min_energy_per_nt": -1.740097,
+  "occupancy_pct": 100.0,
+  "designed_pairs": 2016,
+  "rmsd_mean_nm": 0.1,
+  "rmsd_max_nm": 0.88,
+  "extent_nm": [
+    29.28835312,
+    33.36965469,
+    27.4175054
+  ],
+  "m13_offset": 1629,
+  "m13_match": true,
+  "scaffold_kind": "M13mp18",
+  "pairs_checked": 2016,
+  "non_complementary": 0,
+  "scaffold_nt": 2118,
+  "n_staples": 48,
+  "staple_nt": 2142
+}

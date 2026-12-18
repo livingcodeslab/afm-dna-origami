@@ -1,0 +1,23 @@
+{
+  "name": "octa42m",
+  "size": null,
+  "zero_bond_atoms": 120,
+  "min_energy_per_nt": -1.70342,
+  "occupancy_pct": 100.0,
+  "designed_pairs": 3696,
+  "rmsd_mean_nm": 0.08,
+  "rmsd_max_nm": 0.34,
+  "extent_nm": [
+    42.11343396,
+    41.87452549,
+    42.11913459
+  ],
+  "m13_offset": 1629,
+  "m13_match": true,
+  "scaffold_kind": "M13mp18",
+  "pairs_checked": 3696,
+  "non_complementary": 0,
+  "scaffold_nt": 3846,
+  "n_staples": 89,
+  "staple_nt": 4104
+}

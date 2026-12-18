@@ -1,0 +1,25 @@
+{
+  "name": "tetra42m",
+  "steps": 100000,
+  "occupancy_pct": 99.95,
+  "designed_pairs": 2016,
+  "rmsd_mean_nm": 1.04,
+  "rmsd_max_nm": 2.76,
+  "extent_nm": [
+    28.548585128784186,
+    29.76543426513665,
+    28.376091003417994
+  ],
+  "min_extent_nm": [
+    29.28835312,
+    33.36965469,
+    27.4175054
+  ],
+  "box_growth_ratio": 0.962,
+  "box_growth_ratio_xyz": [
+    0.975,
+    0.892,
+    1.035
+  ],
+  "energy_per_nt": -1.462382
+}

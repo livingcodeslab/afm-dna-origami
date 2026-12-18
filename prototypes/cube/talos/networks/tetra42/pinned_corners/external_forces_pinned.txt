@@ -1,0 +1,364 @@
+# DIAGNOSTIC ONLY: harmonic corner traps for pinned-corner MD.
+# Not a shape-fidelity/stability acceptance metric; free MD is the gate.
+# oxDNA MovingTrap format (rate=0, dir unused nonzero); stiffness in
+# oxDNA energy/length^2 (1 unit = 57.1 pN/nm).
+
+{
+type = trap
+particle = 356
+stiff = 50
+pos0 = 6.808238,0.760588,12.545070
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 357
+stiff = 50
+pos0 = 6.791008,0.870482,13.074779
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 358
+stiff = 50
+pos0 = 6.629640,1.137262,13.518716
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 359
+stiff = 50
+pos0 = 6.298059,1.448836,13.815076
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 360
+stiff = 50
+pos0 = 5.832237,1.673039,13.949897
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 512
+stiff = 50
+pos0 = 11.961115,-5.680867,-5.728628
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 513
+stiff = 50
+pos0 = 11.498832,-5.657153,-5.990186
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 514
+stiff = 50
+pos0 = 11.132103,-5.801154,-6.356737
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 515
+stiff = 50
+pos0 = 10.876490,-6.133433,-6.695128
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 516
+stiff = 50
+pos0 = 10.700627,-6.606755,-6.883489
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 789
+stiff = 50
+pos0 = -10.017384,-6.307698,-8.018497
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 790
+stiff = 50
+pos0 = -10.192086,-6.750495,-8.275948
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 791
+stiff = 50
+pos0 = -10.139723,-7.206714,-8.564979
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 792
+stiff = 50
+pos0 = -9.878450,-7.640207,-8.761336
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 793
+stiff = 50
+pos0 = -9.501815,-8.019134,-8.769409
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 1280
+stiff = 50
+pos0 = -1.063899,13.202772,-5.728978
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 1281
+stiff = 50
+pos0 = -0.853206,12.790166,-5.989825
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 1282
+stiff = 50
+pos0 = -0.544618,12.544019,-6.355521
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 1283
+stiff = 50
+pos0 = -0.128348,12.488129,-6.692932
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 1284
+stiff = 50
+pos0 = 0.369940,12.571873,-6.880206
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2390
+stiff = 50
+pos0 = -9.608552,-7.810178,-7.597819
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2391
+stiff = 50
+pos0 = -9.272798,-7.426700,-7.751763
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2392
+stiff = 50
+pos0 = -9.045659,-7.083213,-8.097604
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2393
+stiff = 50
+pos0 = -9.022976,-6.761414,-8.529615
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2394
+stiff = 50
+pos0 = -9.211622,-6.413801,-8.896588
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2468
+stiff = 50
+pos0 = 5.471128,0.654013,13.441096
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2469
+stiff = 50
+pos0 = 5.540655,0.972973,13.020387
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2470
+stiff = 50
+pos0 = 5.750020,1.386089,12.747341
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2471
+stiff = 50
+pos0 = 6.124180,1.751820,12.616758
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2472
+stiff = 50
+pos0 = 6.623410,1.942699,12.543812
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2879
+stiff = 50
+pos0 = 10.804315,-6.831810,-5.712757
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2880
+stiff = 50
+pos0 = 11.311229,-6.897261,-5.883020
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2881
+stiff = 50
+pos0 = 11.737982,-6.821567,-6.203045
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2882
+stiff = 50
+pos0 = 12.052528,-6.558153,-6.551048
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2883
+stiff = 50
+pos0 = 12.260347,-6.133633,-6.794348
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2983
+stiff = 50
+pos0 = 0.510713,12.774297,-5.709209
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2984
+stiff = 50
+pos0 = 0.314888,13.246247,-5.880060
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2985
+stiff = 50
+pos0 = 0.037172,13.578216,-6.200866
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2986
+stiff = 50
+pos0 = -0.347206,13.719287,-6.549870
+rate = 0.
+dir = 0.,0.,1.
+}
+
+{
+type = trap
+particle = 2987
+stiff = 50
+pos0 = -0.818197,13.687519,-6.794308
+rate = 0.
+dir = 0.,0.,1.
+}

@@ -1,0 +1,58 @@
+{
+  "name": "tetra42",
+  "diagnostic": true,
+  "label": "pinned-corner MD diagnostic (NOT a stability acceptance metric)",
+  "steps": 100000,
+  "occupancy_pct": 99.79,
+  "designed_pairs": 1452,
+  "rmsd_mean_nm": 1.92,
+  "rmsd_max_nm": 7.78,
+  "edge_rmsd_mean_nm": 1.93,
+  "edge_rmsd_max_nm": 7.78,
+  "vertex_rmsd_mean_nm": 0.94,
+  "vertex_rmsd_max_nm": 1.32,
+  "extent_nm": [
+    27.16,
+    24.35,
+    23.68
+  ],
+  "rg_nm": 10.81,
+  "trap_disp_mean_nm": 0.04,
+  "trap_disp_max_nm": 0.11,
+  "vertex_disp_mean_nm": 0.03,
+  "vertex_disp_max_nm": 0.06,
+  "energy_per_nt": -1.467505,
+  "pinning": {
+    "vertex_radius_nm": 1.5,
+    "n_vertex_dnodes": 20,
+    "fraction_vertex_dnodes": 0.013774104683195593,
+    "n_trapped_particles": 40,
+    "fraction_trapped_particles": 0.013386880856760375,
+    "stiffness_oxdna": 50.0,
+    "stiffness_pN_per_nm": 2854.308523127495,
+    "isolated_particle_3d_rms_nm": 0.06598014428598956
+  },
+  "free_comparison": {
+    "steps": 100000,
+    "occupancy_pct": 99.72,
+    "rmsd_mean_nm": 2.0,
+    "rmsd_max_nm": 7.59,
+    "edge_rmsd_mean_nm": 1.99,
+    "edge_rmsd_max_nm": 7.59,
+    "vertex_rmsd_mean_nm": 2.87,
+    "vertex_rmsd_max_nm": 4.21,
+    "extent_nm": [
+      28.86,
+      26.64,
+      23.79
+    ],
+    "rg_nm": 11.08
+  },
+  "delta_pinned_minus_free": {
+    "occupancy_pct": 0.07,
+    "rmsd_mean_nm": -0.08,
+    "rmsd_max_nm": 0.19,
+    "edge_rmsd_mean_nm": -0.06,
+    "vertex_rmsd_mean_nm": -1.93
+  }
+}
