@@ -1,0 +1,25 @@
+{
+  "name": "L3",
+  "steps": 100000,
+  "occupancy_pct": 99.66,
+  "designed_pairs": 7688,
+  "rmsd_mean_nm": 2.5,
+  "rmsd_max_nm": 11.45,
+  "extent_nm": [
+    55.58393784,
+    54.77400532,
+    40.00906363
+  ],
+  "min_extent_nm": [
+    48.15156192,
+    48.18004363,
+    28.6577166
+  ],
+  "box_growth_ratio": 1.203,
+  "box_growth_ratio_xyz": [
+    1.154,
+    1.137,
+    1.396
+  ],
+  "energy_per_nt": -1.4629
+}

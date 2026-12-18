@@ -6,7 +6,9 @@ tacoxDNA -> oxDNA minimization -> sequence verification -> `talos_analyze.py`
 JSON, sequence CSV), `c.top`/`c.dat` (tacoxDNA conversion), `min.top`/
 `min.dat` (10k-step oxDNA minimization), `talos_designed_pairs.txt`,
 `metrics.json`, `analysis_min.txt`, and renders (`vis_min.png`, close-ups,
-`hero_min.png`).
+`hero_min.png`).  Where a 100k-step 300 K run was scored the directory also
+has `dynamics_100k.csv`/`.png`, `t100k.dat`, `analysis_100k.txt`,
+`metrics_100k.json` and `vis_100k.png`.
 
 | Directory | Shape | Cells / faces | Vertices / edges | Scaffold | Staples | Min occupancy / dNode RMSD | 100k-step oxDNA1 dynamics |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -125,8 +127,24 @@ sequence to ss8064 above 7,249 nt and to lambda above 8,064 nt; those are
 placeholder sequences for a scaffold of that length, not an instruction to
 use a full 48.5 kb lambda circle.
 
-First arbitrary-polycube validation: `L3/` (3-cube planar L, ss8064
-scaffold) minimized to **100% of 7,688 designed pairs**, 0.44 nm mean /
-0.70 nm max dNode RMSD (slightly larger than the boxes' 0.08–0.10 nm, at
-the concave junction), extent 48.2×48.2×28.7 nm.  Sources, min config,
-metrics and 4-view render are in `L3/`.
+Arbitrary-polycube validation:
+
+- `L3/` (3-cube planar L, 28 edges, 7,688-nt ss8064 scaffold, 195 staples)
+  minimized to **100% of 7,688 designed pairs**, 0.44 nm mean / 0.70 nm max
+  dNode RMSD (slightly larger than the boxes' 0.08–0.10 nm, at the concave
+  junction), extent 48.2×48.2×28.7 nm.  After 100k steps at 300 K it keeps
+  99.66% pair occupancy with 2.50 nm mean / 11.45 nm max dNode RMSD and
+  extent 55.6×54.8×40.0 nm: 1.20× mean box growth (x 1.15, y 1.14, z 1.40),
+  comparable to the isostatic tetrahedron/octahedron (1.16–1.19×) and below
+  the flat cube (1.31×).  The 100k maximum is localised to a few dNodes at
+  the concave junction (none above 15 nm).  Sources, min config, per-frame
+  dynamics (`dynamics_100k.csv`/`.png`), final frame (`t100k.dat`,
+  `analysis_100k.txt`, `metrics_100k.json`) and 4-view render (`vis_100k.png`)
+  are in `L3/`.
+- `corner4/` (4-cube 3D corner, 36 edges, 10,236-nt scaffold, 265 staples)
+  minimized to **100% of 10,236 designed pairs**, 0.60 nm mean / 0.81 nm max
+  dNode RMSD, extent 49.7×50.1×49.8 nm, min energy −1.765329/nt.  TALOS chose
+  the lambda sequence only as a placeholder because 10,236 > 8,064 nt; the
+  simulation uses a 10,236-nt scaffold with no loop-out.  A real fold needs a
+  ~10 kb ssDNA scaffold, not a full 48.5 kb lambda circle.  No 100k dynamics
+  run yet.

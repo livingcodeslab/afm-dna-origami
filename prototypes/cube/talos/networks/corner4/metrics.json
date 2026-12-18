@@ -1,0 +1,23 @@
+{
+  "name": "corner4",
+  "size": null,
+  "zero_bond_atoms": 72,
+  "min_energy_per_nt": -1.765329,
+  "occupancy_pct": 100.0,
+  "designed_pairs": 10236,
+  "rmsd_mean_nm": 0.6,
+  "rmsd_max_nm": 0.81,
+  "extent_nm": [
+    49.74556099,
+    50.14336381,
+    49.7892169
+  ],
+  "m13_offset": -1,
+  "m13_match": false,
+  "scaffold_kind": "lambda (assumed from TALOS length rule)",
+  "pairs_checked": 10236,
+  "non_complementary": 0,
+  "scaffold_nt": 10236,
+  "n_staples": 265,
+  "staple_nt": 10740
+}

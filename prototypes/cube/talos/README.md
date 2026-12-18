@@ -163,6 +163,7 @@ wireframe) and `D1/vis_final.png` (the swollen 2×10^6-step state).
 | octa42 (octahedron) | 100% / 0.10 nm / 29.9 nm | 99.76% / 2.62 nm / 35×34×33 nm | — |
 | cube111m (mitered cube) | 100% / 0.08 nm / 28.3 nm | 99.49% / 1.17 nm / 30×30×29 nm | — |
 | tricube42 (braced cube) | 99.75% / 0.08 nm / 26.5 nm | 99.73% / 3.58 nm / 41×40×37 nm | — |
+| L3 (3-cube planar L, ss8064) | 100% / 0.44 nm / 48.2×48.2×28.7 nm | 99.66% / 2.50 nm / 55.6×54.8×40.0 nm | — |
 
 At 100k steps the two-cell domino has distorted by almost the same RMSD as the
 single cube (2.72 vs 2.46 nm) and its bounding box expanded ~30% in x and
@@ -197,3 +198,8 @@ junctions (13 pairs already sit just outside the HB cutoff after
 minimization) and it distorts fastest of all (3.58 nm at 100k steps).
 Bracing only pays off when the junctions are well designed; the mitered
 4-arm/3-arm domino corners are the best result so far (1.64 nm).
+
+Arbitrary polycube tests live in `networks/L3/` (3-cube planar L, 7,688-nt
+ss8064 scaffold; 100k result above) and `networks/corner4/` (4-cube 3D corner,
+10,236-nt placeholder lambda-length scaffold; 100% pairs / 0.60 nm at min);
+see `networks/README.md`.
