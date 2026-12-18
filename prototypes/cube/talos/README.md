@@ -155,7 +155,9 @@ wireframe) and `D1/vis_final.png` (the swollen 2×10^6-step state).
 | domino211 (flat) | 100% / 0.10 nm / 44.5 nm | 99.66% / 2.72 nm / 59×40×38 nm | running |
 | domino211m (mitered) | 100% / 0.08 nm / 47.2 nm | 99.73% / 1.64 nm / 51×33×33 nm | — |
 | tetra42 (tetrahedron) | 100% / 0.12 nm / 22.8 nm | 99.72% / 2.00 nm / 29×27×24 nm | — |
-| tricube42 (braced cube) | 99.75% / 0.08 nm / 26.5 nm | running | — |
+| octa42 (octahedron) | 100% / 0.10 nm / 29.9 nm | 99.76% / 2.62 nm / 35×34×33 nm | — |
+| cube111m (mitered cube) | 100% / 0.08 nm / 28.3 nm | running | — |
+| tricube42 (braced cube) | 99.75% / 0.08 nm / 26.5 nm | 99.73% / 3.58 nm / 41×40×37 nm | — |
 
 At 100k steps the two-cell domino has distorted by almost the same RMSD as the
 single cube (2.72 vs 2.46 nm) and its bounding box expanded ~30% in x and
@@ -177,3 +179,10 @@ faces (12 → 10 → 8 → 6 edges/cell for 1, 2, 4, 8 cells), but the weak poin
 are the junctions.  Future iterations should stiffen joints (more
 crossovers at vertices, mitered or double-layered corners) and/or use
 oxDNA2 with salt before adding more cells.
+
+The tricube result is a caution: although its 1-skeleton is isostatic
+(Maxwell count 3V-6 = E = 18), its six 5-arm vertices are not clean TALOS
+junctions (13 pairs already sit just outside the HB cutoff after
+minimization) and it distorts fastest of all (3.58 nm at 100k steps).
+Bracing only pays off when the junctions are well designed; the mitered
+4-arm/3-arm domino corners are the best result so far (1.64 nm).

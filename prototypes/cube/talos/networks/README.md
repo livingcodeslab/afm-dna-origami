@@ -14,7 +14,9 @@ JSON, sequence CSV), `c.top`/`c.dat` (tacoxDNA conversion), `min.top`/
 | `domino211/` | 2×1×1 shared face | 2 cells | 12 / 20 | 5,000 nt M13 | 120 | 100% / 0.10 nm | 99.66% / 2.72 nm mean, 59×40×38 nm |
 | `domino211m/` | 2×1×1 shared face, mitered joints | 2 cells | 12 / 20 | 6,200 nt M13 | 148 | 100% / 0.08 nm | 99.73% / 1.64 nm mean, 51×33×33 nm |
 | `tetra42/` | tetrahedron (all triangles) | 4 triangular faces | 4 / 6 | 1,452 nt M13 | 36 | 100% / 0.12 nm | 99.72% / 2.00 nm mean, 29×27×24 nm |
-| `tricube42/` | triangulated cube (6 face diagonals) | 6 square faces, each split | 8 / 18 | 5,112 nt M13 | 127 | 99.75% / 0.08 nm | see `dynamics_100k.csv` |
+| `octa42/` | octahedron (all triangles) | 8 triangular faces | 6 / 12 | 2,904 nt M13 | 72 | 100% / 0.10 nm | 99.76% / 2.62 nm mean, 35×34×33 nm |
+| `cube111m/` | cube, mitered joints | 1 cell | 8 / 12 | 3,704 nt M13 | 86 | 100% / 0.08 nm | see `dynamics_100k.csv` |
+| `tricube42/` | triangulated cube (6 face diagonals) | 6 square faces, each split | 8 / 18 | 5,112 nt M13 | 127 | 99.75% / 0.08 nm | 99.73% / 3.58 nm mean, 41×40×37 nm |
 | `slab221/` | 2×2×1 shared faces | 4 cells | 18 / 32 | 7,896 nt ss8064 | 192 | design only | not run (needs p8064) |
 
 `D1` lives in the parent directory; the rest are in this directory.
@@ -38,13 +40,16 @@ For pin-jointed 3D frames, floppy modes = 3V - 6 - E:
 | triangulated cube | 8 | 18 | 18 | 0 |
 
 Plain cube grids share faces but stay under-braced; only triangulation makes
-the 1-skeleton isostatic.  That is why we added the tetrahedron (6 edges,
-1,452 nt) and the triangulated cube (6 face diagonals, 18 edges, 5,112 nt,
-still fits M13) to the iteration loop.  All three truss candidates were
-accepted by TALOS (the triangulated cube has 5-arm vertices and 99.75% pair
-occupancy after minimization; 13 pairs sit just outside the HB cutoff at
-0.81–1.09 oxDNA units).  Their 100k-step dynamics are being compared against
-the cube and domino to test whether bracing reduces the ~2–3 nm breathing.
+the 1-skeleton isostatic.  TALOS accepted the tetrahedron (6 edges, 1,452 nt),
+the octahedron (12 edges, 2,904 nt) and a triangulated cube (6 face diagonals,
+18 edges, 5,112 nt; all still fit M13).  At 100k steps the isostatic shapes
+grow less than the plain cube: tetrahedron extent ratio 1.19, octahedron 1.16,
+mitered domino 1.08 vs plain cube 1.31, flat domino 1.39, triangulated cube
+1.46.  The triangulated cube is the exception because its six 5-arm vertices
+are not clean TALOS junctions (99.75% pair occupancy after min; 13 pairs sit
+just outside the HB cutoff at 0.81–1.09 oxDNA units) and it distorts fastest.
+So both geometry (triangulation) and junction quality matter; the mitered
+joints are currently the best single lever.
 
 ## Runtime notes
 

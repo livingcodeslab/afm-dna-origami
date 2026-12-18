@@ -1,0 +1,22 @@
+{
+  "name": "cube111m",
+  "size": null,
+  "zero_bond_atoms": 120,
+  "min_energy_per_nt": -1.704604,
+  "occupancy_pct": 100.0,
+  "designed_pairs": 3504,
+  "rmsd_mean_nm": 0.08,
+  "rmsd_max_nm": 0.27,
+  "extent_nm": [
+    28.17258143,
+    28.27903917,
+    28.38372922
+  ],
+  "m13_offset": 1629,
+  "m13_match": true,
+  "pairs_checked": 3504,
+  "non_complementary": 0,
+  "scaffold_nt": 3704,
+  "n_staples": 86,
+  "staple_nt": 3792
+}

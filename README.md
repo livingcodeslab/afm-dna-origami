@@ -19,3 +19,20 @@ Catalog listings are not stock or quote confirmations. Include bare mica and bar
 - Use [scadnano](https://github.com/UC-Davis-molecular-computing/scadnano) for scripted lattice designs and large outline letters; use [ATHENA](https://github.com/lcbb/athena) for wireframe rings, pyramids and other mesh shapes. Use [oxView](https://github.com/sulcgroup/oxdna-viewer) for a geometry sanity check when relevant.
 - First custom target: a broad outline L or T, with arms and openings separated by several tip radii. A recognizable silhouette is more useful than fine pixels. [Published planar rings](https://www.nature.com/articles/nature24651) reach about 350 nm using origami subunits; revisit after a single-shape control. Defer the [classic hollow box](https://www.nature.com/articles/nature07971): its small cavity and [collapse under AFM](https://doi.org/10.1002/jemt.20962) complicate interpretation.
 - Before ordering custom staples, record source and license, exact scaffold, dimensions, design tool/version, and export a named 5′→3′ staple table for review. Keep design files in `designs/`, quotes and reviewed order manifests in `orders/`, and scan summaries in `imaging/` as they are added. No custom design is ready to order yet.
+
+## 3D cube-network prototype (in progress, not order-ready)
+
+The 3D work lives under `prototypes/cube/`. The automatically routed TALOS
+wireframes (6-helix-bundle edges, single M13 scaffold) are the basis:
+
+- `prototypes/cube/README.md` — status of the 3D prototypes (all **not**
+  order-ready; only the L and T1-DEER designs in `orders/` are released).
+- `prototypes/cube/talos/README.md` — TALOS build patch, designs D1–D3,
+  the iteration loop, and the 300 K dynamics comparison.
+- `prototypes/cube/talos/networks/` — shared-face cube networks and
+  truss candidates: 2×1×1 domino (flat and mitered, M13), tetrahedron,
+  octahedron, triangulated cube, and the 2×2×1 slab design (needs p8064).
+- `render_vis.py` — readable ball-and-stick renderer (shaded atoms, thick
+  bonds, depth cueing, multi-view, close-ups).
+- `prototypes/cube/talos/network_pipeline.py` — one-command design→sim→
+  analyze→render iteration loop.
