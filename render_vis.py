@@ -338,25 +338,12 @@ def main():
         font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 22)
     except Exception:
         font = ImageFont.load_default()
-    lx = W - 640
+    lx = W - 260
     for j, (lab, col) in enumerate([("scaffold", cols[int(strand.min())]),
                                     ("staples", cols[2] if 2 in cols else (31, 119, 180))]):
-        yy = 16 + j * 28
+        yy = 66 + j * 28
         dr.ellipse([lx, yy, lx + 20, yy + 20], fill=col)
         dr.text((lx + 28, yy - 1), lab, fill=(30, 30, 30), font=font)
-    # close-up inset: zoom on a corner of the structure (10 nm box)
-    if args.zoom is None:
-        # pick an extremity as the corner: extreme in +x+y+z
-        idx = int(np.argmax(pos[:, 0] + pos[:, 1] + pos[:, 2]))
-        c0 = pos[idx]
-        zimg, _, _ = render_panel(pos, bonds, strand, cols, 38, 28,
-                                  args.width, args.height, args.atom * 2.2, args.bond * 2.0,
-                                  zoom=(c0, 9.0), ss=args.ss)
-        draw_label(zimg, "corner close-up (18 nm box)")
-        # paste into bottom-right of first panel
-        w2, h2 = zimg.width // 2, zimg.height // 2
-        zimg = zimg.resize((w2, h2), Image.LANCZOS)
-        canvas.paste(zimg, (W - w2 - 10, H - h2 - 10))
 
     canvas.save(args.out)
     print(f"wrote {args.out} ({canvas.width}x{canvas.height}, {n} atoms, {len(bonds)} bonds)")
