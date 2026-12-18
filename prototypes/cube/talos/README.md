@@ -153,7 +153,9 @@ wireframe) and `D1/vis_final.png` (the swollen 2×10^6-step state).
 | --- | --- | --- | --- |
 | D1 1×1×1 | 100% / 0.10 nm / 25.7 nm | 99.66% / 2.46 nm / 33×34×33 nm | 99.31% / 3.94 nm / 35×36×36 nm |
 | domino211 (flat) | 100% / 0.10 nm / 44.5 nm | 99.66% / 2.72 nm / 59×40×38 nm | running |
-| domino211m (mitered) | 100% / 0.08 nm / 47.2 nm | running | — |
+| domino211m (mitered) | 100% / 0.08 nm / 47.2 nm | 99.73% / 1.64 nm / 51×33×33 nm | — |
+| tetra42 (tetrahedron) | 100% / 0.12 nm / 22.8 nm | 99.72% / 2.00 nm / 29×27×24 nm | — |
+| tricube42 (braced cube) | 99.75% / 0.08 nm / 26.5 nm | running | — |
 
 At 100k steps the two-cell domino has distorted by almost the same RMSD as the
 single cube (2.72 vs 2.46 nm) and its bounding box expanded ~30% in x and
@@ -164,8 +166,11 @@ corner/edge flexure, not uniform swelling.  So sharing the face does **not**
 by itself suppress the room-temperature flexibility in oxDNA1.  The
 mitered-junction variant (domino211m, 60–62 bp edges, 6,200-nt scaffold,
 148 staples, 264 unpaired scaffold nt) is the next iteration: same shared
-face, but the corners are cut/mitered instead of flat loops.  A 100k-step
-run was launched to compare.
+face, but the corners are cut/mitered instead of flat loops.  At 100k steps it
+distorts noticeably less than the flat domino and the single cube: mean dNode
+RMSD 1.64 nm vs 2.72 nm (flat domino) / 2.46 nm (D1), with extents 50.7×32.7×32.9 nm
+from a 47.2×29.6×31.0 nm design.  So junction geometry, not cell count alone,
+is the main lever on room-temperature shape stability in oxDNA1.
 
 The architectural lesson so far: scaffold cost per cell improves with shared
 faces (12 → 10 → 8 → 6 edges/cell for 1, 2, 4, 8 cells), but the weak points

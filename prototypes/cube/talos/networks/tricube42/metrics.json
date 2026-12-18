@@ -1,0 +1,22 @@
+{
+  "name": "tricube42",
+  "size": null,
+  "zero_bond_atoms": 36,
+  "min_energy_per_nt": -1.74451,
+  "occupancy_pct": 99.75,
+  "designed_pairs": 5112,
+  "rmsd_mean_nm": 0.08,
+  "rmsd_max_nm": 0.44,
+  "extent_nm": [
+    26.4919503,
+    26.54785468,
+    26.37773697
+  ],
+  "m13_offset": 1629,
+  "m13_match": true,
+  "pairs_checked": 5112,
+  "non_complementary": 0,
+  "scaffold_nt": 5112,
+  "n_staples": 127,
+  "staple_nt": 5364
+}

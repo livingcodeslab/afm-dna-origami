@@ -27,6 +27,9 @@ def prepare(base, top_path):
     top, dnode, idnt, chains = TA.read_cndo(base)
     rows = TA.read_csv(base + "_17_sequence.csv")
     bases, tx_chains = TA.read_tacox_top(top_path)
+    tlines = Path(top_path).read_text().splitlines()[1:]
+    n3 = np.array([int(l.split()[2]) for l in tlines if l.strip()])
+    n5 = np.array([int(l.split()[3]) for l in tlines if l.strip()])
     seq_to_row = {r[6]: i for i, r in enumerate(rows)}
     tx_chain_row = []
     tx_chain_rev = []
@@ -56,7 +59,7 @@ def prepare(base, top_path):
     id_pairs = np.array([[tx_for_tid[a], tx_for_tid[b]] for _, a, b in idnt], dtype=int)
     cen_ref = np.array([dnode[i - 1] / 8.5 for i in range(1, len(dnode) + 1)])
     cen_ref = cen_ref - cen_ref.mean(0)
-    return top, pairs, id_pairs, cen_ref, len(bases)
+    return top, pairs, id_pairs, cen_ref, len(bases), n3, n5
 
 
 def read_frames(path, n):
@@ -87,7 +90,40 @@ def read_frames(path, n):
             i += 1
 
 
-def frame_metrics(pos, a1, pairs, id_pairs, cen_ref, box):
+def unwrap(pos, n3, n5, box, pairs):
+    from collections import deque
+    n = len(pos)
+    adj = {}
+    for i in range(n):
+        for j in (n3[i], n5[i]):
+            if j >= 0:
+                adj.setdefault(i, []).append(int(j))
+                adj.setdefault(int(j), []).append(i)
+    for a, b in pairs:
+        adj.setdefault(int(a), []).append(int(b))
+        adj.setdefault(int(b), []).append(int(a))
+    up = pos.copy()
+    seen = np.zeros(n, bool)
+    for st in range(n):
+        if seen[st]:
+            continue
+        seen[st] = True
+        q = deque([st])
+        while q:
+            i = q.popleft()
+            for j in adj.get(i, []):
+                if not seen[j]:
+                    d = pos[j] - pos[i]
+                    d -= box * np.round(d / box)
+                    up[j] = up[i] + d
+                    seen[j] = True
+                    q.append(j)
+    return up
+
+
+def frame_metrics(pos, a1, pairs, id_pairs, cen_ref, box, n3=None, n5=None):
+    if n3 is not None:
+        pos = unwrap(pos, n3, n5, box, pairs)
     bs = pos + 0.4 * a1
     d = bs[pairs[:, 0]] - bs[pairs[:, 1]]
     d -= box * np.round(d / box)
@@ -108,10 +144,10 @@ def frame_metrics(pos, a1, pairs, id_pairs, cen_ref, box):
 
 
 def main(base, top, traj, out_prefix):
-    topo, pairs, id_pairs, cen_ref, n = prepare(base, top)
+    topo, pairs, id_pairs, cen_ref, n, n3, n5 = prepare(base, top)
     rows = []
     for t, pos, a1, box in read_frames(traj, n):
-        occ, mean, mx, ext, rg = frame_metrics(pos, a1, pairs, id_pairs, cen_ref, box)
+        occ, mean, mx, ext, rg = frame_metrics(pos, a1, pairs, id_pairs, cen_ref, box, n3, n5)
         rows.append([t, occ * 100, mean, mx, *ext, rg])
     print(f"frames: {len(rows)}")
     with open(out_prefix + ".csv", "w", newline="") as fh:

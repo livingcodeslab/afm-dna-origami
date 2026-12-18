@@ -1,0 +1,22 @@
+{
+  "name": "tetra42",
+  "size": null,
+  "zero_bond_atoms": 12,
+  "min_energy_per_nt": -1.777962,
+  "occupancy_pct": 100.0,
+  "designed_pairs": 1452,
+  "rmsd_mean_nm": 0.12,
+  "rmsd_max_nm": 0.35,
+  "extent_nm": [
+    22.75963875,
+    23.5460674,
+    20.10938454
+  ],
+  "m13_offset": 1629,
+  "m13_match": true,
+  "pairs_checked": 1452,
+  "non_complementary": 0,
+  "scaffold_nt": 1452,
+  "n_staples": 36,
+  "staple_nt": 1536
+}

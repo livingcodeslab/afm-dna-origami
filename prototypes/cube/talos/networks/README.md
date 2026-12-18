@@ -1,20 +1,55 @@
-# TALOS cube networks — iteration log
+# TALOS cube networks and truss shapes — iteration log
 
-| Directory | Cells | Shared faces | Vertices / edges | Scaffold | Staples | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| `domino211/` | 2 (2×1×1) | 1 face (4 edges) | 12 / 20 | 5,000 nt M13 | 120 | min 100% pairs; 100k & 2e6 relax |
-| `domino211m/` | 2 (2×1×1), mitered | 1 face | 12 / 20 | 6,200 nt M13 | 148 | min 100% pairs; 100k relax |
-| `slab221/` | 4 (2×2×1) | 4 faces | 18 / 32 | 7,896 nt ss8064 | 192 | design only (not M13-compatible) |
-| — | 8 (2×2×2) | 12 faces | 26 / 48 | 11,760 nt (lambda) | 288 | TALOS output measured, not stored |
-| — | nested cube (TALOS #43) | — | 16 / 32 | 13,552 nt (lambda) | 336 | TALOS output measured, not stored |
+Everything here is produced by `../network_pipeline.py` (mesh -> TALOS ->
+tacoxDNA -> oxDNA minimization -> sequence verification -> `talos_analyze.py`
+-> `render_vis.py`).  Each design directory has `sources/` (CNDO, caDNAno
+JSON, sequence CSV), `c.top`/`c.dat` (tacoxDNA conversion), `min.top`/
+`min.dat` (10k-step oxDNA minimization), `talos_designed_pairs.txt`,
+`metrics.json`, `analysis_min.txt`, and renders (`vis_min.png`, close-ups,
+`hero_min.png`).
 
-Key numbers: 42-bp 6HB edges cost ~250 nt of scaffold each. M13 (7,249 nt)
-fits 12 edges (one cube) or 20 edges (domino), so 2×1×1 is the largest
-shared-face cube network that fits M13.  A 2×2×1 slab needs 7,896 nt and
-therefore the standard 8,064-nt p8064 scaffold; 2×2×2 or nested cubes need
-a lambda-scale scaffold (>11 kb) and are not practical as a next step.
+| Directory | Shape | Cells / faces | Vertices / edges | Scaffold | Staples | Min occupancy / dNode RMSD | 100k-step oxDNA1 dynamics |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `D1` (in `../`) | cube | 1 cell, 6 square faces | 8 / 12 | 2,904 nt M13 | 72 | 100% / 0.10 nm | 99.66% / 2.46 nm mean, 33×34×33 nm |
+| `domino211/` | 2×1×1 shared face | 2 cells | 12 / 20 | 5,000 nt M13 | 120 | 100% / 0.10 nm | 99.66% / 2.72 nm mean, 59×40×38 nm |
+| `domino211m/` | 2×1×1 shared face, mitered joints | 2 cells | 12 / 20 | 6,200 nt M13 | 148 | 100% / 0.08 nm | 99.73% / 1.64 nm mean, 51×33×33 nm |
+| `tetra42/` | tetrahedron (all triangles) | 4 triangular faces | 4 / 6 | 1,452 nt M13 | 36 | 100% / 0.12 nm | 99.72% / 2.00 nm mean, 29×27×24 nm |
+| `tricube42/` | triangulated cube (6 face diagonals) | 6 square faces, each split | 8 / 18 | 5,112 nt M13 | 127 | 99.75% / 0.08 nm | see `dynamics_100k.csv` |
+| `slab221/` | 2×2×1 shared faces | 4 cells | 18 / 32 | 7,896 nt ss8064 | 192 | design only | not run (needs p8064) |
 
-The `domino211` and `domino211m` directories are outputs of
-`../network_pipeline.py`; see `../README.md` for the full method and the
-300 K dynamics comparison.  `slab221/sources/` holds the TALOS design
-files only (caDNAno JSON, CNDO, sequence CSV).
+`D1` lives in the parent directory; the rest are in this directory.
+`slab221/sources/` holds the TALOS design files only.
+Measured TALOS designs that did not fit a single M13 strand and were not
+stored: 2×2×2 cube = 11,760 nt scaffold, 288 staples; TALOS #43 nested cube
+= 13,552 nt scaffold, 336 staples (both need lambda-scale scaffold).
+
+## Rigidity principle (Maxwell count)
+
+For pin-jointed 3D frames, floppy modes = 3V - 6 - E:
+
+| Frame | V | E | 3V-6 | floppy modes |
+| --- | --- | --- | --- | --- |
+| cube (unbraced) | 8 | 12 | 18 | 6 |
+| 2×1×1 domino | 12 | 20 | 30 | 10 |
+| 2×2×1 slab | 18 | 32 | 48 | 16 |
+| 2×2×2 | 26 | 48 | 72 | 24 |
+| tetrahedron | 4 | 6 | 6 | 0 |
+| octahedron | 6 | 12 | 12 | 0 |
+| triangulated cube | 8 | 18 | 18 | 0 |
+
+Plain cube grids share faces but stay under-braced; only triangulation makes
+the 1-skeleton isostatic.  That is why we added the tetrahedron (6 edges,
+1,452 nt) and the triangulated cube (6 face diagonals, 18 edges, 5,112 nt,
+still fits M13) to the iteration loop.  All three truss candidates were
+accepted by TALOS (the triangulated cube has 5-arm vertices and 99.75% pair
+occupancy after minimization; 13 pairs sit just outside the HB cutoff at
+0.81–1.09 oxDNA units).  Their 100k-step dynamics are being compared against
+the cube and domino to test whether bracing reduces the ~2–3 nm breathing.
+
+## Runtime notes
+
+`../network_pipeline.py --ply FILE --name NAME --out DIR [--vertex 2]` runs
+the whole loop.  `../talos_trajectory.py BASE TOP trajectory.dat PREFIX`
+scores every recorded frame (occupancy, PBC-unwrapped rigid-aligned dNode
+RMSD, extents, Rg).  The oxDNA relax input is `../D1/input_relax.txt`
+(CUDA, `backend_precision=float`, 300 K Langevin, dt=0.005, 2e6 steps).
