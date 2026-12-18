@@ -25,3 +25,17 @@ geometry while retaining most pairs. That is not a validated rigid cube,
 so the design should not be ordered on the strength of the minimisation
 metric alone. The TALOS files are a good starting point for CanDo/oxDNA
 comparison and for a stiffer junction / lower-temperature study.
+
+## Update — cube networks and readable renders
+
+The TALOS pipeline now has a one-command iteration loop
+(`talos/network_pipeline.py`), a readable ball-and-stick renderer
+(`render_vis.py` at the repo root), and per-frame trajectory metrics
+(`talos/talos_trajectory.py`).  A 2×1×1 shared-face domino was designed
+on M13 (5,000-nt scaffold, 120 staples, 20 edges) and minimized to 100%
+of its 5,000 designed pairs (0.10 nm dNode RMSD); a mitered-junction
+variant (6,200-nt scaffold, 148 staples, 5,936 pairs) minimized to
+0.08 nm.  Their 300 K oxDNA1 dynamics and the scaffold budget for larger
+networks (2×2×1 → p8064; 2×2×2 → lambda) are documented in
+`talos/README.md` and `talos/networks/README.md`.  Both remain
+prototypes, not order-ready designs.
