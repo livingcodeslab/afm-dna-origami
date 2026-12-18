@@ -96,6 +96,74 @@ mitered trusses are among the best 100k shape holders measured (tetra42m
 is limited by the same imperfect 5-arm junctions as flat tricube42 (min
 occupancy 99.99%, 1 pair just outside the HB cutoff), not by vertex mode.
 
+## 6HB edge delamination in flat tetra/octa (not covalent breakage)
+
+The ball-and-stick 100k renders (`vis_100k.png`) of the flat trusses make it
+look as if the tetrahedron and octahedron have broken into separate strands or
+tubes.  They have not: the 6HB edges delaminate.  Each edge is six duplexes
+packed side by side; without lateral crossovers or mitered joints the six
+duplexes peel apart sideways and bow relative to the design edge axis, while
+the scaffold and staples stay one covalently continuous structure.  The
+ball-and-stick view exaggerates the separate-tube look because it draws every
+helix as an independent bead chain.  The space-filling renders
+(`tetra42/spacefill_min.png`, `tetra42/spacefill_100k.png`,
+`octa42/spacefill_100k.png`, `octa42m/spacefill_100k.png`) show the same
+frames as solid ~2 nm duplex tubes.
+
+`../bundle_cohesion.py` measures this directly:
+
+- designed-pair occupancy and broken-pair count from the CNDO `across` pairs;
+- inter-helix neighbors: CNDO dNode pairs whose base-pair nts are on
+  different helices (no nt of the two pairs on the same CNDO chain within
+  ±12 positions), selected by design dNode separation 1.4–3.2 nm, then
+  measured between base-pair centroids (base site `pos + 0.4*a1`,
+  graph-unwrapped) at min and the 300 K frame;
+- FENE backbone-bond violations: backbone site `pos - 0.4*a1` bond distance
+  > 0.85 nm (1.0 oxDNA length unit) in `c.dat`, `min.dat` and the 300 K frame.
+
+| Design (flat / mitered) | Scaffold / staples | Designed pairs | Occupancy min → 100k | Broken pairs (100k) | Inter-helix mean min → 100k (Δ) | Median min → 100k | >3.5 nm (100k) | >4.0 nm (100k) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tetra42/` (flat) | 1,452 / 36 | 1,452 | 100% → 99.72% | 4 | 2.59 → 3.52 nm (+0.93) | 2.54 → 3.24 | 37.9% | 22.9% |
+| `tetra42m/` (mitered) | 2,118 / 48 | 2,016 | 100% → 99.95% | 1 | 2.63 → 2.97 nm (+0.33) | 2.60 → 2.91 | 14.3% | 3.9% |
+| `octa42/` (flat) | 2,904 / 72 | 2,904 | 100% → 99.76% | 7 | 2.60 → 3.52 nm (+0.92) | 2.54 → 3.16 | 34.9% | 21.9% |
+| `octa42m/` (mitered) | 3,846 / 89 | 3,696 | 100% → 99.68% | 12 | 2.63 → 2.94 nm (+0.31) | 2.59 → 2.89 | 13.3% | 3.8% |
+| `cube111m/` (mitered) | 3,704 / 86 | 3,504 | 100% → 99.49% | 18 | 2.64 → 2.97 nm (+0.33) | 2.61 → 2.90 | 13.9% | 4.6% |
+| `domino211m/` (mitered) | 6,200 / 148 | 5,936 | 100% → 99.73% | 16 | 2.63 → 3.04 nm (+0.42) | 2.58 → 2.95 | 18.2% | 7.3% |
+
+`bundle_cohesion.csv` has the full per-design rows (all six designs are 0%
+>3.5/>4.0 nm at min).  For the flat tetrahedron the 1,452-nt scaffold is a
+single continuous chain and 99.72% of the 1,452 designed pairs are intact
+(only 4 broken), so the "separate chains" look is not strand scission.  At
+100k the flat designs move the mean inter-helix separation +0.93 nm (tetra) /
++0.92 nm (octa) and push 35–38% of neighbor pairs past 3.5 nm; mitering cuts
+the change ~3× (+0.33 nm, ~14% >3.5 nm) but does not eliminate it.  Every
+mitered design measured keeps a 13–18% >3.5 nm tail, so lateral edge
+compliance remains even with mitered junctions.
+
+| FENE backbone bonds >0.85 nm (max) | `c.dat` | `min.dat` | 100k |
+| --- | --- | --- | --- |
+| `tetra42/` (flat) | 66 (5.31 nm) | 15 (3.44 nm) | 0 (0.84 nm) |
+| `tetra42m/` | 136 (5.02 nm) | 16 (3.27 nm) | 0 (0.80 nm) |
+| `octa42/` (flat) | 126 (5.56 nm) | 29 (4.36 nm) | 2 (1.00 nm) |
+| `octa42m/` | 265 (5.42 nm) | 45 (4.81 nm) | 0 (0.85 nm) |
+| `cube111m/` | 254 (4.37 nm) | 47 (3.97 nm) | 2 (1.22 nm) |
+| `domino211m/` | 406 (4.55 nm) | 129 (4.28 nm) | 2 (1.05 nm) |
+
+For flat `tetra42/` every backbone bond is in range at 100k (max 0.84 nm on a
+0.85 nm FENE limit); the other designs have 0–2 marginal exceptions (max
+1.22 nm in `cube111m/`), far from chain scission.  Conversion caveat: the raw
+TALOS → tacoxDNA conversion (`c.dat`) has overlong direct backbone bonds at
+the junctions — 66 bonds > 0.85 nm in tetra42 (max 5.31 nm).  Minimization
+pulls almost all of them in (15 bonds, max 3.44 nm), and by 100k none remain
+in tetra42 (max 0.84 nm).  The overlong bonds come from TALOS routing direct
+backbone links across junction gaps; the next design fix is to insert
+explicit unpaired ssDNA spacers/base bridges at overlong junctions instead of
+direct backbone bonds, and/or add lateral edge crossovers so the six duplexes
+of a 6HB edge are held together against lateral peeling.  This conversion
+artifact is not specific to tetra42: every TALOS→oxDNA model starts with
+overlong junctions (see table), and the same spacer/crossover fix applies to
+all of them.
+
 ## Why not pin corners in MD?
 
 Free MD after Kabsch alignment is the shape-fidelity acceptance gate.  Pinning
@@ -200,7 +268,11 @@ ball-and-stick when strands or base pairs must be traced.
 `../talos_pinned.py prepare ...` and `analyze ...` implement the pinned-corner
 diagnostic (vertex selection, external-forces file, edge/vertex RMSD
 separation); the saved tetra42 run is in `tetra42/pinned_corners/`.
-`summarize_dynamics.py` builds `dynamics_compare.png` from the
+`../bundle_cohesion.py NET_DIR [NET_DIR ...] [--csv FILE]` is the 6HB edge
+delamination diagnostic (occupancy, inter-helix neighbors, FENE backbone
+bonds); `bundle_cohesion.csv` holds its rows for tetra42/tetra42m/octa42/
+octa42m/cube111m/domino211m.  `summarize_dynamics.py` builds
+`dynamics_compare.png` from the
 `dynamics_100k.csv` files only (the cross-design 100k comparison, including
 the mitered truss and cube rows); long-time curves are plotted per design, so
 far only `domino211/dynamics_2e6.png`.

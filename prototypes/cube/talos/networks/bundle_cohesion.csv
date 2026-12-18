@@ -1,0 +1,7 @@
+design,scaffold_nt,n_staples,designed_pairs,occupancy_min_pct,broken_min,occupancy_relax_pct,broken_relax,interhelix_pairs,interhelix_min_mean_nm,interhelix_min_median_nm,interhelix_relax_mean_nm,interhelix_relax_median_nm,interhelix_delta_nm,interhelix_min_pct_gt35,interhelix_relax_pct_gt35,interhelix_min_pct_gt40,interhelix_relax_pct_gt40,fene_c_count,fene_c_max_nm,fene_min_count,fene_min_max_nm,fene_relax_count,fene_relax_max_nm,relax_conf
+tetra42,1452,36,1452,100.000,0,99.725,4,11951,2.588,2.535,3.518,3.235,0.929,0.000,37.947,0.000,22.885,66,5.306,15,3.440,0,0.843,t100k.dat
+tetra42m,2118,48,2016,100.000,0,99.950,1,15829,2.634,2.597,2.966,2.906,0.332,0.044,14.297,0.000,3.892,136,5.015,16,3.274,0,0.796,t100k.dat
+octa42,2904,72,2904,100.000,0,99.759,7,24177,2.596,2.537,3.517,3.164,0.920,0.000,34.864,0.000,21.930,126,5.563,29,4.357,2,0.997,t100k.dat
+octa42m,3846,89,3696,100.000,0,99.675,12,28687,2.632,2.589,2.942,2.885,0.311,0.000,13.313,0.000,3.824,265,5.415,45,4.809,0,0.846,t100k.dat
+cube111m,3704,86,3504,100.000,0,99.486,18,28138,2.643,2.608,2.968,2.904,0.325,0.000,13.928,0.000,4.627,254,4.372,47,3.966,2,1.215,t100k.dat
+domino211m,6200,148,5936,100.000,0,99.730,16,51192,2.626,2.583,3.041,2.947,0.415,0.000,18.216,0.000,7.257,406,4.550,129,4.277,2,1.048,t100k.dat
