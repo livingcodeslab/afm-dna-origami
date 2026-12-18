@@ -6,8 +6,9 @@ tacoxDNA -> oxDNA minimization -> sequence verification -> `talos_analyze.py`
 JSON, sequence CSV), `c.top`/`c.dat` (tacoxDNA conversion), `min.top`/
 `min.dat` (10k-step oxDNA minimization), `talos_designed_pairs.txt`,
 `metrics.json`, `analysis_min.txt`, and renders (`vis_min.png`, close-ups,
-`hero_min.png`).  Where a 100k-step 300 K run was scored the directory also
-has `dynamics_100k.csv`/`.png`, `t100k.dat`, `analysis_100k.txt`,
+`hero_min.png`, and the space-filling `spacefill_min.png`).  Where a
+100k-step 300 K run was scored the directory also has
+`dynamics_100k.csv`/`.png`, `t100k.dat`, `analysis_100k.txt`,
 `metrics_100k.json` and `vis_100k.png`.  `domino211/` is the only design run
 past 100k steps: its 100k files are the preliminary result, and
 `dynamics_2e6.csv`/`.png`, `t2e6.dat`, `analysis_2e6.txt`, `metrics_2e6.json`,
@@ -105,7 +106,16 @@ RMSD, extents, Rg).  The oxDNA relax input is `../D1/input_relax.txt`
 (CUDA, `backend_precision=float`, 300 K Langevin, dt=0.005, 2e6 steps).
 `../render_vis.py CONF TOP OUT.png --pairs talos_designed_pairs.txt --views
 iso,front,top,side --width 1300 --height 650 --title TEXT` builds the 4-view
-panels used for `vis_100k.png`/`vis_2e6.png`.  `summarize_dynamics.py` still
+panels used for `vis_100k.png`/`vis_2e6.png`.  `../../../../render_spacefill.py
+CONF TOP OUT.png --pairs talos_designed_pairs.txt --views iso,front,top,side
+[--radius 0.55] [--zoom x,y,z,r] --title TEXT` is the space-filling (CPK)
+renderer of the same frames: one shaded sphere per nucleotide at the base site
+(pos + 0.4*a1), z-buffered, scaffold red / staples blue.  It gives the
+external-surface view — solid ~2 nm duplex tubes with the grooves still
+visible — and is used for `spacefill_min.png`, `spacefill_100k.png`,
+`spacefill_2e6.png` and `cube111m/spacefill_cube111m_closeup.png`; keep
+`render_vis.py` ball-and-stick when strands or base pairs must be traced.
+`summarize_dynamics.py` still
 builds `dynamics_compare.png` from the `dynamics_100k.csv` files only (the
 cross-design 100k comparison, left as is); long-time curves are plotted per
 design, so far only `domino211/dynamics_2e6.png`.

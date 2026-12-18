@@ -37,5 +37,35 @@ wireframes (6-helix-bundle edges, single M13 scaffold) are the basis:
   (ss8064), and polycube presets/CLI (`mesh_polycube.py`).
 - `render_vis.py` — readable ball-and-stick renderer (shaded atoms, thick
   bonds, depth cueing, multi-view, close-ups).
+- `render_spacefill.py` — space-filling / CPK-style renderer of the same
+  structures: one shaded sphere per nucleotide at the base site (radius
+  0.55 nm, so a duplex reads as a solid ~2 nm tube with the grooves still
+  visible), z-buffered so the depth order is exact. Same CLI as
+  `render_vis.py` (`--views`, `--zoom`, `--radius`, `--title`).
 - `prototypes/cube/talos/network_pipeline.py` — one-command design→sim→
   analyze→render iteration loop.
+
+## Renders
+
+Two renderers work on any oxDNA `.dat`/`.top` pair. Both take `--pairs` (to
+unwrap PBC), `--views`, `--zoom x,y,z,r` and `--title`:
+
+```sh
+# space-filling (CPK) surface: one shaded sphere per nucleotide, r = 0.55 nm
+.venv/bin/python render_spacefill.py CONF TOP OUT.png \
+    --pairs talos_designed_pairs.txt --views iso,front,top,side \
+    --radius 0.55 --title "cube111m, minimized (space-filling)"
+# readable ball-and-stick (shaded atoms + bonds) of the same structure
+.venv/bin/python render_vis.py CONF TOP OUT.png \
+    --pairs talos_designed_pairs.txt --views iso,front,top,side \
+    --width 1300 --height 650
+```
+
+The space-filling render is the external-surface view: spheres at the
+nucleotide base sites (pos + 0.4·a1) in a z-buffer, scaffold red, staples
+blue. The default 0.55 nm radius is the tuned value — 0.50 nm keeps the two
+strands of a duplex distinct, 0.60 nm fuses a 6-helix-bundle edge into a
+smoother envelope while the grooves stay visible. Use it for the published
+`spacefill_*.png` panels (`cube111m` min + corner close-up, `L3` min + 100k,
+`corner4` min, `domino211` 2e6, `domino211m` min); use the ball-and-stick
+`vis_*.png` when individual strands or base pairs need to be traced.
