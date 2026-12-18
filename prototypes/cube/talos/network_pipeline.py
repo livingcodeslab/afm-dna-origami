@@ -165,8 +165,16 @@ def verify_sequences(base, top_path, conf_path):
             npairs += 1
             if comp.get(t["seq"]) != topo[j]["seq"]:
                 bad += 1
-    return {"m13_offset": idx, "m13_match": idx >= 0, "pairs_checked": npairs,
-            "non_complementary": bad, "scaffold_nt": len(scaf[0][6]) if scaf else 0,
+    scaf_nt = len(scaf[0][6]) if scaf else 0
+    if idx >= 0:
+        kind = "M13mp18"
+    elif scaf_nt <= 8064:
+        kind = "ss8064 (assumed from TALOS length rule)"
+    else:
+        kind = "lambda (assumed from TALOS length rule)"
+    return {"m13_offset": idx, "m13_match": idx >= 0, "scaffold_kind": kind,
+            "pairs_checked": npairs,
+            "non_complementary": bad, "scaffold_nt": scaf_nt,
             "n_staples": len(rows) - (1 if scaf else 0),
             "staple_nt": sum(len(r[6]) for r in rows if r is not scaf[0]) if scaf else 0}
 
@@ -175,6 +183,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", nargs=3, type=int, metavar=("A", "B", "C"), default=None)
     ap.add_argument("--ply", default=None)
+    ap.add_argument("--preset", default=None,
+                    help="polycube preset from mesh_polycube.py (L3, corner4, T4, ...)")
+    ap.add_argument("--voxels", default=None,
+                    help="polycube voxels as 'x,y,z;x,y,z;...'")
+    ap.add_argument("--vox-file", default=None,
+                    help="polycube voxel file (.txt coordinates or .json)")
     ap.add_argument("--name", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--box", type=int, default=120)
@@ -186,8 +200,9 @@ def main():
     ap.add_argument("--no-render", action="store_true")
     args = ap.parse_args()
 
-    if args.size is None and args.ply is None:
-        ap.error("give --size A B C or --ply FILE")
+    if args.size is None and args.ply is None and args.preset is None \
+            and args.voxels is None and args.vox_file is None:
+        ap.error("give --size A B C, --ply FILE, --preset NAME, --voxels ..., or --vox-file FILE")
     out = Path(args.out).resolve()
     if not out.is_absolute():
         out = (REPO / out).resolve()
@@ -197,11 +212,21 @@ def main():
     print(f"work dir: {work}")
 
     # 1. PLY
+    sys.path.insert(0, str(HERE))
     if args.ply:
         ply = Path(args.ply).resolve()
+    elif args.preset or args.voxels or args.vox_file:
+        from mesh_polycube import PRESETS, write_ply, parse_voxels, load_file
+        if args.preset:
+            vox = PRESETS[args.preset]
+        elif args.voxels:
+            vox = parse_voxels(args.voxels)
+        else:
+            vox = load_file(args.vox_file)
+        ply = work / f"{args.name}.ply"
+        write_ply(vox, str(ply))
     else:
         ply = work / f"{args.name}.ply"
-        sys.path.insert(0, str(HERE))
         from mesh_cuboid import make_ply
         make_ply(*args.size, str(ply))
     if not ply.exists():
@@ -253,7 +278,7 @@ def main():
         sh([sys.executable, REPO / "render_vis.py", out / "min.dat", out / "min.top",
             out / "vis_min.png", "--pairs", pairs, "--atom", 5, "--bond", 3,
             "--views", args.views,
-            "--title", f"{args.name} ({'x'.join(map(str, args.size)) if args.size else 'ply'}) — minimized: "
+            "--title", f"{args.name} ({'x'.join(map(str, args.size)) if args.size else (args.preset or 'custom')}) — minimized: "
                        f"{ver['pairs_checked']} pairs, {met.get('occupancy_pct', 0):.1f}%"])
     if args.relax_steps > 0:
         rel = work / "relax"

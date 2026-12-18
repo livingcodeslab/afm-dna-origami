@@ -68,3 +68,65 @@ See `../SCAFFOLDS.md` for: per-design M13 loop-out sizes (simulations
 currently omit the unused scaffold segment), when multiple M13 copies or
 p8064 are appropriate, and why native lambda DNA (dsDNA) is not a
 plug-and-play scaffold.
+
+## Arbitrary cube-based (polycube) structures
+
+`../mesh_polycube.py` turns any face-connected set of unit cubes (a polycube)
+into the TALOS boundary quad mesh.  The 1-skeleton is the cube-edge wireframe
+(shared face edges are included; Euler characteristic and manifoldness are
+checked).  TALOS then routes 6HB edges exactly as for the boxes.
+
+Ways to give the voxels:
+
+```sh
+# preset shape -> PLY
+.venv/bin/python prototypes/cube/talos/mesh_polycube.py out.ply --preset corner4
+# inline voxel list "x,y,z;x,y,z;..."
+.venv/bin/python prototypes/cube/talos/mesh_polycube.py out.ply \
+    --voxels "0,0,0;1,0,0;0,1,0;0,0,1"
+# from a text file (one "x y z" per line, # comments) or JSON {"voxels": [[x,y,z],...]}
+.venv/bin/python prototypes/cube/talos/mesh_polycube.py out.ply --file shape.txt
+```
+
+The same inputs work directly in the full loop:
+
+```sh
+.venv/bin/python prototypes/cube/talos/network_pipeline.py \
+    --preset L3 --name L3 --out prototypes/cube/talos/networks/L3
+.venv/bin/python prototypes/cube/talos/network_pipeline.py \
+    --voxels "0,0,0;1,0,0;0,1,0;0,0,1" --name corner4 --out .../corner4
+```
+
+Presets: `L3` (planar L, 3 cubes), `corner4` (3D corner, 4 cubes), `T4`
+(planar T), `stair4`, `L5`, `slab6` (3×2 solid), `ring8` (3×3 minus centre,
+genus 1).
+
+### Scaffold budget for arbitrary polycubes (TALOS, flat vertex, 42 bp)
+
+| Shape | Cubes | V / E | TALOS scaffold (nt) | Staples | Scaffold class |
+| --- | --- | --- | --- | --- | --- |
+| single cube (D1) | 1 | 8 / 12 | 2,904 | 72 | M13 |
+| 2×1×1 domino | 2 | 12 / 20 | 5,000 | 120 | M13 |
+| planar L (L3) | 3 | 16 / 28 | 7,688 | 195 | ss8064 (376 nt loopout) |
+| 2×2×1 slab | 4 | 18 / 32 | 7,896 | 192 | ss8064 (168 nt loopout) |
+| planar T (T4) | 4 | 20 / 36 | 9,760 | 251 | > p8064 |
+| stair4 | 4 | 20 / 36 | 9,764 | 250 | > p8064 |
+| 3D corner4 | 4 | 20 / 36 | 10,236 | 265 | > p8064 |
+| 3×2 slab6 | 6 | 24 / 44 | 10,800 | 264 | > p8064 |
+| L5 | 5 | 24 / 44 | 12,516 | 325 | > p8064 |
+| planar ring8 | 8 | 32 / 64 | 16,976 | — | > p8064 |
+
+M13 fits only 1–2 cubes; p8064 fits compact 3–4-cube shapes with ≤32 edges
+(L3 and 2×2×1).  Any 36-edge 4-cube shape is ~9.8–10.2 kb, and larger
+polycubes grow roughly linearly with edge count (~245–285 nt per edge);
+they need a longer scaffold (custom ssDNA, lambda-derived, or multi-scaffold
+assembly — see `../SCAFFOLDS.md`).  Note TALOS automatically switches the
+sequence to ss8064 above 7,249 nt and to lambda above 8,064 nt; those are
+placeholder sequences for a scaffold of that length, not an instruction to
+use a full 48.5 kb lambda circle.
+
+First arbitrary-polycube validation: `L3/` (3-cube planar L, ss8064
+scaffold) minimized to **100% of 7,688 designed pairs**, 0.44 nm mean /
+0.70 nm max dNode RMSD (slightly larger than the boxes' 0.08–0.10 nm, at
+the concave junction), extent 48.2×48.2×28.7 nm.  Sources, min config,
+metrics and 4-view render are in `L3/`.

@@ -1,0 +1,23 @@
+{
+  "name": "L3",
+  "size": null,
+  "zero_bond_atoms": 56,
+  "min_energy_per_nt": -1.762973,
+  "occupancy_pct": 100.0,
+  "designed_pairs": 7688,
+  "rmsd_mean_nm": 0.44,
+  "rmsd_max_nm": 0.7,
+  "extent_nm": [
+    48.15156192,
+    48.18004363,
+    28.6577166
+  ],
+  "m13_offset": -1,
+  "m13_match": false,
+  "scaffold_kind": "ss8064 (assumed from TALOS length rule)",
+  "pairs_checked": 7688,
+  "non_complementary": 0,
+  "scaffold_nt": 7688,
+  "n_staples": 195,
+  "staple_nt": 8080
+}

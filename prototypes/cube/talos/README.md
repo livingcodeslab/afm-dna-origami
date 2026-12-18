@@ -98,6 +98,11 @@ Two tools make each design iteration a repeatable loop:
   A×B×C lattice of unit cubes sharing faces (hollow surface grid). Examples:
   1×1×1 = 8 vertices / 12 edges / 6 faces; 2×1×1 = 12 / 20 / 10;
   2×2×1 = 18 / 32 / 16; 2×2×2 = 26 / 48 / 24.
+- `mesh_polycube.py OUT.ply --preset NAME | --voxels "x,y,z;..." | --file FILE`
+  generates any face-connected polycube (L/T/stair/3D corner/ring ...) boundary
+  mesh, with manifold and Euler checks and a rough scaffold estimate; the same
+  options (`--preset`, `--voxels`, `--vox-file`) are accepted directly by
+  `network_pipeline.py`.
 - `network_pipeline.py --size A B C --name NAME --out DIR` runs the full loop:
   mesh -> TALOS -> tacoxDNA -> oxDNA minimization -> sequence verification
   (M13 slice + Watson–Crick pairs) -> `talos_analyze.py` (occupancy + dNode
