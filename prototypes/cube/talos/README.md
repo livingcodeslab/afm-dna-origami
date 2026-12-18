@@ -146,8 +146,10 @@ not the 2×2×1 slab (32 edges): the next architecture step needs the standard
 5,000 designed pairs, 100.0% occupancy, 0.10 nm mean / 0.57 nm max CNDO
 dNode RMSD, extent 44.5 × 27.0 × 27.0 nm, energy −1.781 per nt.  The
 scaffold is the 5,000-nt M13 slice at offset 1629 and all 5,000 pairs are
-Watson–Crick.  See `networks/domino211/` for the source files, `metrics.json`,
-`vis_min.png`, and the 300 K relax results as they are completed.
+Watson–Crick.  See `networks/domino211/` for the source files, the min
+renders (`vis_min.png`, close-ups) and the 300 K dynamics results
+(`dynamics_2e6.csv`/`.png`, `analysis_2e6.txt`, `metrics_2e6.json`,
+`vis_2e6.png`).
 
 Visual feedback on the D1 cube is in `D1/vis_min.png` (100% pairs, clean
 wireframe) and `D1/vis_final.png` (the swollen 2×10^6-step state).
@@ -157,7 +159,7 @@ wireframe) and `D1/vis_final.png` (the swollen 2×10^6-step state).
 | Design | min: occupancy / dNode RMSD / extent | 100k steps | 2e6 steps |
 | --- | --- | --- | --- |
 | D1 1×1×1 | 100% / 0.10 nm / 25.7 nm | 99.66% / 2.46 nm / 33×34×33 nm | 99.31% / 3.94 nm / 35×36×36 nm |
-| domino211 (flat) | 100% / 0.10 nm / 44.5 nm | 99.66% / 2.72 nm / 59×40×38 nm | running |
+| domino211 (flat) | 100% / 0.10 nm / 44.5 nm | 99.66% / 2.72 nm / 59×40×38 nm | 99.14% / 4.65 nm / 57×39×43 nm |
 | domino211m (mitered) | 100% / 0.08 nm / 47.2 nm | 99.73% / 1.64 nm / 51×33×33 nm | — |
 | tetra42 (tetrahedron) | 100% / 0.12 nm / 22.8 nm | 99.72% / 2.00 nm / 29×27×24 nm | — |
 | octa42 (octahedron) | 100% / 0.10 nm / 29.9 nm | 99.76% / 2.62 nm / 35×34×33 nm | — |
@@ -179,6 +181,15 @@ distorts noticeably less than the flat domino and the single cube: mean dNode
 RMSD 1.64 nm vs 2.72 nm (flat domino) / 2.46 nm (D1), with extents 50.7×32.7×32.9 nm
 from a 47.2×29.6×31.0 nm design.  So junction geometry, not cell count alone,
 is the main lever on room-temperature shape stability in oxDNA1.
+
+The flat domino is the only network taken to 2e6 steps, and its 100k numbers
+above were preliminary.  Over 100k → 2e6 the box growth plateaus (mean-extent
+ratio 1.39 → 1.41, per-frame extents steady in 51–61 × 36–43 × 37–43 nm,
+Rg 20.2 → 19.6 nm) while internal creep continues: mean dNode RMSD 2.72 →
+4.65 nm, occupancy 99.66 → 99.14% (17 → 43 of 5,000 pairs outside the HB
+window), potential −1.471 → −1.466 per nt (min −1.781).  So the flat-domino
+swelling is a bounded steady state rather than a runaway; the joints keep
+breathing.  Curve: `networks/domino211/dynamics_2e6.png`.
 
 The architectural lesson so far: scaffold cost per cell improves with shared
 faces (12 → 10 → 8 → 6 edges/cell for 1, 2, 4, 8 cells), but the weak points

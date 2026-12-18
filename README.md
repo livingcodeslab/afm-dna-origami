@@ -30,8 +30,9 @@ wireframes (6-helix-bundle edges, single M13 scaffold) are the basis:
 - `prototypes/cube/talos/README.md` — TALOS build patch, designs D1–D3,
   the iteration loop, and the 300 K dynamics comparison.
 - `prototypes/cube/talos/networks/` — shared-face cube networks, truss
-  candidates and arbitrary polycubes: 2×1×1 domino (flat and mitered, M13),
-  tetrahedron, octahedron, triangulated cube, 3-cube planar L (ss8064, min +
+  candidates and arbitrary polycubes: 2×1×1 domino (flat, M13, min + 100k +
+  2e6 dynamics; mitered, 100k), tetrahedron, octahedron, triangulated cube,
+  3-cube planar L (ss8064, min +
   100k dynamics), 4-cube 3D corner (10.2 kb placeholder scaffold), 2×2×1 slab
   (ss8064), and polycube presets/CLI (`mesh_polycube.py`).
 - `render_vis.py` — readable ball-and-stick renderer (shaded atoms, thick

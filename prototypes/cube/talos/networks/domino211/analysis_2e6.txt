@@ -1,0 +1,3 @@
+designed pairs: 5000; occupancy: 99.14%
+dNode centroid correspondence: mean 4.65 nm, max 11.89 nm
+structure extent (nm): [56.90521469 39.23816423 42.68097973]

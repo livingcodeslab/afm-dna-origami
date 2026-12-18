@@ -1,0 +1,46 @@
+{
+  "name": "domino211",
+  "steps": 2000000,
+  "occupancy_pct": 99.14,
+  "designed_pairs": 5000,
+  "rmsd_mean_nm": 4.65,
+  "rmsd_max_nm": 11.89,
+  "extent_nm": [
+    56.90521469,
+    39.23816423,
+    42.68097973
+  ],
+  "min_extent_nm": [
+    44.51871409,
+    27.03913482,
+    27.02378056
+  ],
+  "box_growth_ratio": 1.408,
+  "box_growth_ratio_xyz": [
+    1.278,
+    1.451,
+    1.579
+  ],
+  "energy_per_nt": -1.465987,
+  "comparison_100k": {
+    "steps": 100000,
+    "occupancy_pct": 99.66,
+    "rmsd_mean_nm": 2.72,
+    "rmsd_max_nm": 10.96,
+    "extent_nm": [
+      58.6087328,
+      40.36795731,
+      38.35387325
+    ],
+    "box_growth_ratio": 1.393,
+    "box_growth_ratio_xyz": [
+      1.316,
+      1.493,
+      1.419
+    ],
+    "energy_per_nt": -1.471476,
+    "delta_occupancy_pct": -0.52,
+    "delta_rmsd_mean_nm": 1.93,
+    "delta_box_growth_ratio": 0.015
+  }
+}

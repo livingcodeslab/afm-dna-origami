@@ -8,12 +8,15 @@ JSON, sequence CSV), `c.top`/`c.dat` (tacoxDNA conversion), `min.top`/
 `metrics.json`, `analysis_min.txt`, and renders (`vis_min.png`, close-ups,
 `hero_min.png`).  Where a 100k-step 300 K run was scored the directory also
 has `dynamics_100k.csv`/`.png`, `t100k.dat`, `analysis_100k.txt`,
-`metrics_100k.json` and `vis_100k.png`.
+`metrics_100k.json` and `vis_100k.png`.  `domino211/` is the only design run
+past 100k steps: its 100k files are the preliminary result, and
+`dynamics_2e6.csv`/`.png`, `t2e6.dat`, `analysis_2e6.txt`, `metrics_2e6.json`,
+`vis_2e6.png` are the long-time (2e6-step) result.
 
-| Directory | Shape | Cells / faces | Vertices / edges | Scaffold | Staples | Min occupancy / dNode RMSD | 100k-step oxDNA1 dynamics |
+| Directory | Shape | Cells / faces | Vertices / edges | Scaffold | Staples | Min occupancy / dNode RMSD | 300 K oxDNA1 dynamics |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `D1` (in `../`) | cube | 1 cell, 6 square faces | 8 / 12 | 2,904 nt M13 | 72 | 100% / 0.10 nm | 99.66% / 2.46 nm mean, 33×34×33 nm |
-| `domino211/` | 2×1×1 shared face | 2 cells | 12 / 20 | 5,000 nt M13 | 120 | 100% / 0.10 nm | 99.66% / 2.72 nm mean, 59×40×38 nm |
+| `domino211/` | 2×1×1 shared face | 2 cells | 12 / 20 | 5,000 nt M13 | 120 | 100% / 0.10 nm | 100k: 99.66% / 2.72 nm mean, 59×40×38 nm (preliminary); **2e6: 99.14% / 4.65 nm mean, 57×39×43 nm** |
 | `domino211m/` | 2×1×1 shared face, mitered joints | 2 cells | 12 / 20 | 6,200 nt M13 | 148 | 100% / 0.08 nm | 99.73% / 1.64 nm mean, 51×33×33 nm |
 | `tetra42/` | tetrahedron (all triangles) | 4 triangular faces | 4 / 6 | 1,452 nt M13 | 36 | 100% / 0.12 nm | 99.72% / 2.00 nm mean, 29×27×24 nm |
 | `octa42/` | octahedron (all triangles) | 8 triangular faces | 6 / 12 | 2,904 nt M13 | 72 | 100% / 0.10 nm | 99.76% / 2.62 nm mean, 35×34×33 nm |
@@ -47,7 +50,9 @@ the octahedron (12 edges, 2,904 nt) and a triangulated cube (6 face diagonals,
 18 edges, 5,112 nt; all still fit M13).  At 100k steps the isostatic shapes
 grow less than the plain cube: tetrahedron extent ratio 1.19, octahedron 1.16,
 mitered domino 1.08 vs plain cube 1.31, flat domino 1.39, triangulated cube
-1.46.  The triangulated cube is the exception because its six 5-arm vertices
+1.46.  The flat domino extended to 2e6 steps holds the same ratio (1.41), so
+its box growth has plateaued.  The triangulated cube is the exception because
+its six 5-arm vertices
 are not clean TALOS junctions (99.75% pair occupancy after min; 13 pairs sit
 just outside the HB cutoff at 0.81–1.09 oxDNA units) and it distorts fastest.
 So both geometry (triangulation) and junction quality matter.  The cleanest
@@ -56,6 +61,41 @@ controlled comparison is flat cube (D1) vs mitered cube (cube111m): same
 2.46 to 1.17 nm and the relative box growth from 1.31 to 1.05.  Mitered
 joints are the strongest single lever found so far.
 
+## domino211 long-time run (2e6 steps, 300 K)
+
+The 100k numbers in the table for `domino211/` were preliminary; it is the
+only network taken to 2e6 steps (20 frames, `input_relax.txt`,
+`print_conf_interval = 1e5`).
+
+| step | occupancy | dNode RMSD mean / max | extent (nm) | growth vs min | potential / nt |
+| --- | --- | --- | --- | --- | --- |
+| min | 100.00% | 0.10 / 0.57 nm | 44.5×27.0×27.0 | 1.00 | −1.781 |
+| 100k | 99.66% | 2.72 / 10.96 nm | 58.6×40.4×38.4 | 1.39 | −1.471 |
+| 2e6 | 99.14% | 4.65 / 11.89 nm | 56.9×39.2×42.7 | 1.41 | −1.466 |
+
+Box growth has plateaued: the mean-extent ratio moves only 1.393 → 1.408
+(+1%) between 100k and 2e6, and the per-frame extents stay in 51–61 (x),
+36–43 (y), 37–43 (z) nm — the swollen state is a steady envelope, not a
+runaway expansion.  The cost is slow internal creep: mean dNode RMSD climbs
+2.72 → 4.65 nm and occupancy drifts 99.66 → 99.14% (17 → 43 of the 5,000
+pairs outside the HB window).  Rg moves 20.2 → 19.6 nm (frame range
+18.9–20.2 nm), so it is still corner/edge flexure rather than swelling.
+Axis growth ratios at 2e6: x 1.28, y 1.45, z 1.58.
+
+Anomalies checked while scoring the trajectory:
+
+- The per-frame max RMSD spikes once to 20.2 nm at 1.7e6, on a contiguous
+  4-dNode block, then relaxes to 11.9 nm by 2e6.  Both the graph unwrap and
+  the anchor unwrap give the same 20.21 nm, so it is a real local distortion,
+  not a PBC artifact.
+- `../talos_analyze.py` unwraps dNode centroids relative to centroid 0 only,
+  which fails on a configuration that straddles the box boundary: on the
+  domino211 100k frame it reports 80.06 nm max, while the full backbone+pair
+  graph unwrap in `../talos_trajectory.py` gives 10.96 nm.  The published
+  100k and 2e6 numbers come from the graph unwrap; the 2e6 final frame unwraps
+  cleanly under both (4.65 nm mean / 11.9 nm max), so `analysis_2e6.txt` and
+  `dynamics_2e6.csv` agree.
+
 ## Runtime notes
 
 `../network_pipeline.py --ply FILE --name NAME --out DIR [--vertex 2]` runs
@@ -63,6 +103,12 @@ the whole loop.  `../talos_trajectory.py BASE TOP trajectory.dat PREFIX`
 scores every recorded frame (occupancy, PBC-unwrapped rigid-aligned dNode
 RMSD, extents, Rg).  The oxDNA relax input is `../D1/input_relax.txt`
 (CUDA, `backend_precision=float`, 300 K Langevin, dt=0.005, 2e6 steps).
+`../render_vis.py CONF TOP OUT.png --pairs talos_designed_pairs.txt --views
+iso,front,top,side --width 1300 --height 650 --title TEXT` builds the 4-view
+panels used for `vis_100k.png`/`vis_2e6.png`.  `summarize_dynamics.py` still
+builds `dynamics_compare.png` from the `dynamics_100k.csv` files only (the
+cross-design 100k comparison, left as is); long-time curves are plotted per
+design, so far only `domino211/dynamics_2e6.png`.
 
 ## Scaffold size / loop-out discussion
 
