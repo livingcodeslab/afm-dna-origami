@@ -89,3 +89,86 @@ python tacoxDNA/src/CanDo_oxDNA.py /tmp/talos_D1_out/*_16_CNDO.cndo -b 100
 `talos_analyze.py <base> <top> <conf>` reports occupancy and
 PBC-aware CNDO dNode centroid RMSD; `<base>` is the path without the
 `_16_CNDO.cndo` suffix. It is used to produce the numbers above.
+
+## Feedback loop for design iteration
+
+Two tools make each design iteration a repeatable loop:
+
+- `mesh_cuboid.py A B C out.ply` generates the TALOS surface mesh for an
+  A×B×C lattice of unit cubes sharing faces (hollow surface grid). Examples:
+  1×1×1 = 8 vertices / 12 edges / 6 faces; 2×1×1 = 12 / 20 / 10;
+  2×2×1 = 18 / 32 / 16; 2×2×2 = 26 / 48 / 24.
+- `network_pipeline.py --size A B C --name NAME --out DIR` runs the full loop:
+  mesh -> TALOS -> tacoxDNA -> oxDNA minimization -> sequence verification
+  (M13 slice + Watson–Crick pairs) -> `talos_analyze.py` (occupancy + dNode
+  correspondence) -> `render_vis.py` (multi-view ball-and-stick PNG).
+  It also writes `metrics.json` and `analysis_min.txt`.
+- `render_vis.py CONF TOP OUT.png` is the readable renderer: thick shaded
+  atoms/bonds, depth cueing, orthographic panels (`iso,front,top,side`),
+  optional `--zoom x,y,z,r` close-up, and a corner close-up inset.
+- `talos_trajectory.py BASE TOP trajectory.dat out_prefix` scores every frame
+  of a relax trajectory (pair occupancy, rigid-aligned dNode RMSD, extent,
+  Rg) and plots the time series.
+
+Note: TALOS's CNDO leaves unpaired T vertex spacers at coincident coordinates
+with their neighbours. tacoxDNA copies them literally, which can make oxDNA's
+first stacking call divide by zero. `network_pipeline.py` detects exact
+zero-length bonded pairs and applies a tiny deterministic 0.005 (oxDNA unit)
+jitter before minimization; the minimizer then resolves the junction.
+The saved `c.dat` remains the untouched conversion.
+
+## Cube networks
+
+A network shares the edges of the face between neighbouring cubes.  For a
+2×1×1 domino (two cubes sharing one face) the surface mesh has 12 vertices
+and 20 edges instead of 24; the shared face ring is four shared edges.
+
+| Network | Vertices | Edges | Scaffold nt | Staples | Scaffold |
+| --- | --- | --- | --- | --- | --- |
+| 1×1×1 (D1) | 8 | 12 | 2,904 | 72 | M13 (7,249) |
+| 2×1×1 (domino211) | 12 | 20 | 5,000 | 120 | M13 |
+| 2×2×1 slab | 18 | 32 | 7,896 | 192 | ss8064 (8,064) only |
+| 2×2×2 | 26 | 48 | 11,760 | 288 | lambda (48,502) |
+| Nested cube (tesseract, TALOS #43) | 16 | 32 | 13,552 | 336 | lambda |
+
+Scaffold cost is ≈250 nt per 42-bp 6HB edge, so M13 caps a single-scaffold
+design at ~29 edges.  That fits exactly one cube (12) or a domino (20), but
+not the 2×2×1 slab (32 edges): the next architecture step needs the standard
+8,064-nt p8064 scaffold.  Per-cell edge cost falls with sharing:
+12 edges/cell (1×1×1) -> 10 (2×1×1) -> 8 (2×2×1) -> 6 (2×2×2).
+
+**Domino211 (2×1×1, 42-bp edges, M13).**  After minimization:
+5,000 designed pairs, 100.0% occupancy, 0.10 nm mean / 0.57 nm max CNDO
+dNode RMSD, extent 44.5 × 27.0 × 27.0 nm, energy −1.781 per nt.  The
+scaffold is the 5,000-nt M13 slice at offset 1629 and all 5,000 pairs are
+Watson–Crick.  See `networks/domino211/` for the source files, `metrics.json`,
+`vis_min.png`, and the 300 K relax results as they are completed.
+
+Visual feedback on the D1 cube is in `D1/vis_min.png` (100% pairs, clean
+wireframe) and `D1/vis_final.png` (the swollen 2×10^6-step state).
+
+### Dynamics comparison (300 K, oxDNA1, Langevin, dt=0.005)
+
+| Design | min: occupancy / dNode RMSD / extent | 100k steps | 2e6 steps |
+| --- | --- | --- | --- |
+| D1 1×1×1 | 100% / 0.10 nm / 25.7 nm | 99.66% / 2.46 nm / 33×34×33 nm | 99.31% / 3.94 nm / 35×36×36 nm |
+| domino211 (flat) | 100% / 0.10 nm / 44.5 nm | 99.66% / 2.72 nm / 59×40×38 nm | running |
+| domino211m (mitered) | 100% / 0.08 nm / 47.2 nm | running | — |
+
+At 100k steps the two-cell domino has distorted by almost the same RMSD as the
+single cube (2.72 vs 2.46 nm) and its bounding box expanded ~30% in x and
+~40% in y/z.  In both cases the pair occupancy stays above 99.6%: the DNA
+duplexes remain intact while the wireframe joints breathe.  The Rg only grows
+from 19.1 → 20.2 nm (domino) and 14.9 → 15.4 nm (D1): the distortion is
+corner/edge flexure, not uniform swelling.  So sharing the face does **not**
+by itself suppress the room-temperature flexibility in oxDNA1.  The
+mitered-junction variant (domino211m, 60–62 bp edges, 6,200-nt scaffold,
+148 staples, 264 unpaired scaffold nt) is the next iteration: same shared
+face, but the corners are cut/mitered instead of flat loops.  A 100k-step
+run was launched to compare.
+
+The architectural lesson so far: scaffold cost per cell improves with shared
+faces (12 → 10 → 8 → 6 edges/cell for 1, 2, 4, 8 cells), but the weak points
+are the junctions.  Future iterations should stiffen joints (more
+crossovers at vertices, mitered or double-layered corners) and/or use
+oxDNA2 with salt before adding more cells.

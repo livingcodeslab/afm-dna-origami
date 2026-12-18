@@ -1,0 +1,22 @@
+{
+  "name": "domino211m",
+  "size": null,
+  "zero_bond_atoms": 194,
+  "min_energy_per_nt": -1.703036,
+  "occupancy_pct": 100.0,
+  "designed_pairs": 5936,
+  "rmsd_mean_nm": 0.08,
+  "rmsd_max_nm": 0.36,
+  "extent_nm": [
+    47.22991864,
+    29.61772174,
+    30.96237565
+  ],
+  "m13_offset": 1629,
+  "m13_match": true,
+  "pairs_checked": 5936,
+  "non_complementary": 0,
+  "scaffold_nt": 6200,
+  "n_staples": 148,
+  "staple_nt": 6466
+}
