@@ -61,3 +61,10 @@ the whole loop.  `../talos_trajectory.py BASE TOP trajectory.dat PREFIX`
 scores every recorded frame (occupancy, PBC-unwrapped rigid-aligned dNode
 RMSD, extents, Rg).  The oxDNA relax input is `../D1/input_relax.txt`
 (CUDA, `backend_precision=float`, 300 K Langevin, dt=0.005, 2e6 steps).
+
+## Scaffold size / loop-out discussion
+
+See `../SCAFFOLDS.md` for: per-design M13 loop-out sizes (simulations
+currently omit the unused scaffold segment), when multiple M13 copies or
+p8064 are appropriate, and why native lambda DNA (dsDNA) is not a
+plug-and-play scaffold.
