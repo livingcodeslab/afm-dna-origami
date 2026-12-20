@@ -23,6 +23,7 @@ past 100k steps: its 100k files are the preliminary result, and
 | `tetra42m/` | tetrahedron, mitered joints | 4 triangular faces | 4 / 6 | 2,118 nt M13 | 48 | 100% / 0.10 nm | 99.95% / 1.04 nm mean, 29×30×28 nm |
 | `octa42/` | octahedron (all triangles) | 8 triangular faces | 6 / 12 | 2,904 nt M13 | 72 | 100% / 0.10 nm | 99.76% / 2.62 nm mean, 35×34×33 nm |
 | `octa42m/` | octahedron, mitered joints | 8 triangular faces | 6 / 12 | 3,846 nt M13 | 89 | 100% / 0.08 nm | 99.68% / 1.22 nm mean, 40×39×40 nm |
+| `octa42m_x/` | `octa42m` re-routed for 355 staple crossovers | 8 triangular faces | 6 / 12 | 3,846 nt M13 | 167 | 100% / 0.09 nm | 99.95% / 0.87 nm mean, 38×37×38 nm |
 | `cube111m/` | cube, mitered joints | 1 cell | 8 / 12 | 3,704 nt M13 | 86 | 100% / 0.08 nm | 99.49% / 1.17 nm mean, 30×30×29 nm |
 | `tricube42/` | triangulated cube (6 face diagonals) | 6 square faces, each split | 8 / 18 | 5,112 nt M13 | 127 | 99.75% / 0.08 nm | 99.73% / 3.58 nm mean, 41×40×37 nm |
 | `tricube42m/` | triangulated cube, mitered joints | 6 square faces, each split | 8 / 18 | 7,507 nt ss8064 | 174 | 99.99% / 0.08 nm | 99.86% / 2.22 nm mean, 42×40×40 nm |
@@ -164,6 +165,91 @@ artifact is not specific to tetra42: every TALOS→oxDNA model starts with
 overlong junctions (see table), and the same spacer/crossover fix applies to
 all of them.
 
+## Hyper-linked octa42m staple test (`octa42m_x/`)
+
+Does re-routing the staples for far more strand-to-strand crossovers stiffen
+the mitered octahedron?  `../hyperlink_staples.py` drops the 408 unpaired
+staple nucleotides (TALOS spacer nts between crossover junctions) and
+re-routes the 3,696 paired staple nts onto 167 new linear strands, chosen by
+a MILP that maximises crossover links (design dNode distance 1.8–2.7 nm and
+staple backbone-site distance < 1.0 oxDNA unit = 0.85 nm at `octa42m/min.dat`
+— 914 candidate links, 242 of which the original routing already uses).
+Constraints: one 3' and one 5' neighbour per nt, ≥ 3 axial nts between cuts on
+one helix, strands 20–150 nt, no closed strands.  Scaffold (3,846 nt, 1
+strand, same connectivity/sequence) and all 3,696 base pairs are unchanged;
+the 7,542-particle `c.dat` is `octa42m/min.dat` filtered and renumbered.
+
+| | `octa42m/` | `octa42m_x/` |
+| --- | --- | --- |
+| particles | 7,950 | 7,542 (spacers dropped) |
+| staples | 89 (4,104 nt, 22–59 nt) | 167 (3,696 nt, 20–35 nt, mean 22.1) |
+| staple-staple crossovers | 242 | **355** (1.47×) |
+| axial run between cuts | mean 11.2 nt | mean 7.1 nt (3–18) |
+| new crossover bond length in `c.dat` | — | 0.66 nm mean / 0.82 nm max |
+| min occupancy / dNode RMSD | 100% / 0.08 nm mean, 0.34 max | 100% / 0.09 mean, 0.33 max |
+| min extent, all / paired nts (nm) | 42.11×41.87×42.12 / 36.73 | 36.79×36.78×36.75 / 36.79 |
+| min inter-helix mean / median (nm) | 2.632 / 2.589 | 2.620 / 2.566 |
+| min cross-section spacing (nm) | 2.277 | 2.266 |
+| 100k occupancy (broken pairs) | 99.68% (12) | **99.95%** (2) |
+| 100k dNode RMSD mean / max (nm) | 1.22 / 4.39 | **0.87 / 3.27** |
+| 100k extent, all nts (nm) | 40.46×38.93×39.89 | 37.82×37.38×37.61 |
+| 100k extent, paired nts (nm) | 38.74×37.63×37.64 | 37.82×37.31×37.61 |
+| paired-nt extent growth vs min | 1.035× (mean) | **1.023×** |
+| 100k Rg (nm) | 14.61 (1.042× min) | 14.09 (1.013× min) |
+| 100k inter-helix mean (nm) | 2.942 (+0.311) | **2.748 (+0.128)** |
+| 100k inter-helix median (nm) | 2.885 | 2.695 |
+| 100k inter-helix > 3.5 nm / > 4.0 nm | 13.3% / 3.8% | **5.6% / 1.7%** |
+| 100k mid-edge cross-section (nm) | 2.291 (min 2.068, max 2.501) | 2.220 (min 2.086, max 2.295) |
+| 100k potential / nt | −1.437 | −1.465 |
+| 100k FENE bonds > 0.85 nm | 0 (max 0.846 nm) | 0 (max 0.829 nm) |
+
+Both designs scored with the same code (`../hyperlink_analyze.py`; the
+`--parent-only` flag scores `octa42m/` itself and reproduces its published
+numbers: 1.216/4.394 nm, 99.675%, inter-helix 2.632 → 2.942 nm, cross-section
+2.277 → 2.291 nm).  `octa42m_x/comparison.csv` holds both rows.
+
+Conclusion: **yes, substantially more staple-staple crossovers stiffen the
+truss.**  Going from 242 to 355 crossovers (one every 7.1 nt instead of
+11.2 nt of duplex) cuts the 100k mean dNode RMSD 1.22 → 0.87 nm (−28%) and
+the max 4.39 → 3.27 nm (−26%), cuts the 6HB lateral peel 3× (inter-helix
+mean +0.31 → +0.13 nm, > 3.5 nm tail 13.3% → 5.6%), keeps 99.95% of designed
+pairs (2 broken vs 12) and holds the mid-edge cross-section spacing at
+2.22 nm instead of relaxing it to 2.29 nm.  The residual error is therefore
+not only 42-bp edge bending: a 1.5× crossover density buys a ~28% RMSD
+reduction on the same geometry and the same mitered vertices.  `vis_100k.png`
+and `spacefill_100k.png` show an intact octahedron with tight 6HB edges.
+
+Caveats, in order of importance:
+
+- **Not order-ready.**  The 167 staples are 20–35 nt (octa42m's shortest is
+  22 nt, but its mean is 46 nt); real folding would need longer strands and
+the spacer nts back.  This is a mechanical upper-bound test, not a fold
+  recipe.
+- **355 is the MILP optimum at 20-nt strands, not a geometric limit.**  With
+  strands ≥ 30 nt the same MILP optimises to 180 crossovers — *below*
+  octa42m's 242 — and with 3-nt strands allowed it reaches 450.  So the
+  binding constraint is the strand-length budget, not the 914-link candidate
+  set.  The candidate set itself is set by the 2.1–2.3 nm inter-helix spacing:
+  only 914 pairs of adjacent-helix staple nts sit within one backbone bond
+  (0.85 nm) of each other, and a shared crossover cut costs two of them
+  (departure at helix position p, arrival at p+1).
+- Crossovers with a large axial offset (|Δp| up to 64 bp, i.e. at the mitered
+  vertices) are used where they help; they are as close in space as the
+  in-phase ones (backbone-site distance < 0.85 nm by construction).
+- `octa42m_x/c.dat` starts from `octa42m/min.dat`, an already-minimized
+  configuration, rather than from a raw tacoxDNA `c.dat`; the starting
+  structure is therefore 0.09 nm from the design instead of 0.10 nm, and the
+  45 overlong scaffold junction bonds of `octa42m/min.dat` relax to 0 in the
+  new `min.dat` (they were pulled in by the second minimization pass).
+- Extent and Rg are quoted both for all particles and for the paired nts only:
+  octa42m's 42 nm extent is inflated by its 408 + 150 unpaired nts bulging
+  out at the vertices (paired-nt extent 36.7 nm); with the spacers dropped the
+  two designs start from the same 36.7–36.8 nm box, so the paired-nt extent is
+  the fair growth measure.
+- One seed, 100k steps, no long-time run: the ranking is from a single
+  Langevin trajectory, and the 2e6-step `domino211` run shows that creep
+  continues slowly after 100k.
+
 ## Why not pin corners in MD?
 
 Free MD after Kabsch alignment is the shape-fidelity acceptance gate.  Pinning
@@ -276,6 +362,12 @@ octa42m/cube111m/domino211m.  `summarize_dynamics.py` builds
 `dynamics_100k.csv` files only (the cross-design 100k comparison, including
 the mitered truss and cube rows); long-time curves are plotted per design, so
 far only `domino211/dynamics_2e6.png`.
+`../hyperlink_staples.py --design DIR --out DIR2` re-routes a design's staples
+for maximum strand-to-strand crossovers (MILP, scipy/HiGHS);
+`../hyperlink_analyze.py --top CONF_TOP --conf CONF` scores the re-routed
+design (occupancy, dNode RMSD, inter-helix neighbours, mid-edge cross-section
+spacing); `--parent-only` scores the parent design with the same code so the
+numbers are directly comparable.  Both are documented in `octa42m_x/sources/NOTES.md`.
 
 ## Scaffold size / loop-out discussion
 

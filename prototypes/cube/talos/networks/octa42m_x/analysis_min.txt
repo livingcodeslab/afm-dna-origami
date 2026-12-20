@@ -1,0 +1,46 @@
+{
+  "frame": "min",
+  "particles": 7542,
+  "designed_pairs": 3696,
+  "occupancy_pct": 100.0,
+  "broken_pairs": 0,
+  "rmsd_mean_nm": 0.086,
+  "rmsd_max_nm": 0.332,
+  "extent_nm": [
+    36.79,
+    36.78,
+    36.75
+  ],
+  "extent_paired_nm": [
+    36.79,
+    36.74,
+    36.75
+  ],
+  "rg_nm": 13.908,
+  "fene_gt_085nm": 0,
+  "fene_max_nm": 0.727,
+  "interhelix_pairs": 28687,
+  "interhelix_mean_nm": 2.62,
+  "interhelix_median_nm": 2.566,
+  "interhelix_pct_gt35": 0.0,
+  "interhelix_pct_gt40": 0.0,
+  "cross_section_mean_nm": 2.266,
+  "cross_section_min_nm": 2.255,
+  "cross_section_max_nm": 2.276,
+  "cross_section_edges_nm": [
+    2.262,
+    2.256,
+    2.255,
+    2.276,
+    2.257,
+    2.258,
+    2.275,
+    2.266,
+    2.276,
+    2.269,
+    2.275,
+    2.262
+  ],
+  "potential_per_nt": -1.78745,
+  "potential_total": -13481.0
+}

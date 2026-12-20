@@ -1,0 +1,28 @@
+{
+  "particles": 7542,
+  "strands": 168,
+  "linear": true,
+  "coverage": "7542/7542",
+  "scaffold_connectivity": "unchanged (3846 nt, 1 strand)",
+  "designed_pairs": 3696,
+  "non_complementary_pairs": 0,
+  "new_crossover_bonds": 355,
+  "crossover_bond_nm_max": 0.823,
+  "crossover_bond_nm_mean": 0.657,
+  "crossover_bond_units_max": 0.969,
+  "all_bonds_nm_max": 2.097,
+  "all_bonds_gt_085nm": 18,
+  "crossover_candidates": 914,
+  "candidate_links_used": 355,
+  "staple_strands": 167,
+  "staple_length_nt": {
+    "min": 20,
+    "max": 35,
+    "mean": 22.13
+  },
+  "segment_nt": {
+    "min": 3,
+    "max": 18,
+    "mean": 7.08
+  }
+}

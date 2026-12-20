@@ -1,0 +1,48 @@
+{
+  "frame": "100k",
+  "particles": 7542,
+  "designed_pairs": 3696,
+  "occupancy_pct": 99.946,
+  "broken_pairs": 2,
+  "rmsd_mean_nm": 0.872,
+  "rmsd_max_nm": 3.265,
+  "extent_nm": [
+    37.82,
+    37.38,
+    37.61
+  ],
+  "extent_paired_nm": [
+    37.82,
+    37.31,
+    37.61
+  ],
+  "rg_nm": 14.085,
+  "fene_gt_085nm": 0,
+  "fene_max_nm": 0.829,
+  "interhelix_pairs": 28687,
+  "interhelix_mean_nm": 2.748,
+  "interhelix_median_nm": 2.695,
+  "interhelix_pct_gt35": 5.64,
+  "interhelix_pct_gt40": 1.7,
+  "cross_section_mean_nm": 2.22,
+  "cross_section_min_nm": 2.086,
+  "cross_section_max_nm": 2.295,
+  "cross_section_edges_nm": [
+    2.183,
+    2.291,
+    2.216,
+    2.291,
+    2.21,
+    2.265,
+    2.086,
+    2.21,
+    2.246,
+    2.295,
+    2.222,
+    2.129
+  ],
+  "potential_per_nt": -1.46459,
+  "potential_total": -11045.9
+}
+trajectory frames: 4
+wrote prototypes/cube/talos/networks/octa42m_x/dynamics_100k.csv and prototypes/cube/talos/networks/octa42m_x/dynamics_100k.png

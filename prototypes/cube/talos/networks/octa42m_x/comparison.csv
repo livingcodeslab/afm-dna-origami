@@ -1,0 +1,5 @@
+design,frame,particles,designed_pairs,occupancy_pct,broken_pairs,rmsd_mean_nm,rmsd_max_nm,extent_nm,extent_paired_nm,rg_nm,fene_gt_085nm,fene_max_nm,interhelix_pairs,interhelix_mean_nm,interhelix_median_nm,interhelix_pct_gt35,interhelix_pct_gt40,cross_section_mean_nm,cross_section_min_nm,cross_section_max_nm
+octa42m,min,7950,3696,100.0,0,0.079,0.338,42.11/41.87/42.12,36.73/36.73/36.72,14.022,45,4.809,28687,2.632,2.589,0.0,0.0,2.277,2.268,2.283
+octa42m,100k,7950,3696,99.675,12,1.216,4.394,40.46/38.93/39.89,38.74/37.63/37.64,14.61,0,0.846,28687,2.942,2.885,13.31,3.82,2.291,2.068,2.501
+octa42m_x,min,7542,3696,100.0,0,0.086,0.332,36.79/36.78/36.75,36.79/36.74/36.75,13.908,0,0.727,28687,2.62,2.566,0.0,0.0,2.266,2.255,2.276
+octa42m_x,100k,7542,3696,99.946,2,0.872,3.265,37.82/37.38/37.61,37.82/37.31/37.61,14.085,0,0.829,28687,2.748,2.695,5.64,1.7,2.22,2.086,2.295
