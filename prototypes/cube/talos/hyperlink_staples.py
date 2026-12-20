@@ -43,7 +43,6 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bundle_cohesion as BC
-import talos_analyze as TA
 
 NM = 0.85                   # oxDNA length unit -> nm
 AXIAL_MAX_NM = 0.5          # design dNode step of one base pair (0.34 nm)
@@ -197,10 +196,6 @@ class Routing:
             in_vars[u].append(2 * e + 1)
         self.out_vars = out_vars
         self.in_vars = in_vars
-        self.dir_of = {}
-        for e, (u, v) in enumerate(cand):
-            self.dir_of[(u, v)] = 2 * e
-            self.dir_of[(v, u)] = 2 * e + 1
         self.base_rows = self._base_rows()
         self.cost = np.zeros(self.nvar)
         for e in range(m):

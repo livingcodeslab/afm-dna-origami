@@ -30,7 +30,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -40,7 +39,6 @@ import talos_trajectory as TT
 NM = 0.85
 HB_LO, HB_HI = 0.276908, 0.783775
 FENE_LIMIT_NM = 0.85
-EDGE_CUTOFF_NM = 2.7
 
 
 def read_conf(path, n):
